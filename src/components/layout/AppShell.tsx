@@ -65,6 +65,9 @@ export function AppShell({ children }: { children: ReactNode }): React.JSX.Eleme
             <Link to="/" className="rounded-md px-2.5 py-1.5 text-muted hover:text-ink">
               Catalog
             </Link>
+            <Link to="/basics" className="rounded-md px-2.5 py-1.5 text-muted hover:text-ink">
+              Basics
+            </Link>
             <Link to="/use-cases" className="rounded-md px-2.5 py-1.5 text-muted hover:text-ink">
               Use cases
             </Link>

@@ -25,7 +25,7 @@ function Ask({ q, options, answer, why }: { q: string; options: string[]; answer
 }
 
 const tabs = ['Learn', 'Use cases', 'Cheatsheet', 'Practice', 'Deep dive'];
-const hues = [170, 140, 260, 25, 210, 40, 230, 320];
+const hues = [170, 140, 260, 25, 210, 40, 230, 320, 190, 290, 10, 95];
 
 function Cards({ items }: { items: [string, string][] }) {
   return (
@@ -102,7 +102,7 @@ export default function PlaybooksPage(): React.JSX.Element {
     <div className="mx-auto grid max-w-6xl gap-8 p-4 md:grid-cols-[15rem_1fr]">
       <aside className="space-y-3 self-start md:sticky md:top-20">
         <input type="search" aria-label="Filter playbooks" placeholder="Filter playbooks" value={query} onChange={(e) => setQuery(e.target.value)} className="w-full rounded-lg border border-line bg-surface px-3 py-2" />
-        <nav aria-label="Industry playbooks" className="flex flex-wrap gap-1 md:flex-col">
+        <nav aria-label="Playbooks" className="flex flex-wrap gap-1 md:flex-col">
           {shown.map((x) => <Link key={x.id} to={`/playbooks/${x.id}`} aria-current={x === p ? 'page' : undefined} className="rounded-lg px-3 py-2 text-muted hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:font-semibold aria-[current=page]:text-ink">{x.name}</Link>)}
           {shown.length === 0 && <p className="text-muted">No match. Try a shorter word.</p>}
         </nav>
