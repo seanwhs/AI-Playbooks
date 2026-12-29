@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-canvas: #F8FAFC;
+  --c-surface: #FFFFFF;
+  --c-line: #E2E8F0;
+  --c-ink: #0F172A;
+  --c-muted: #64748B;
+  --c-active: #0284C7;
+  --c-conflict: #D97706;
+  --c-error: #DC2626;
+  --c-ok: #059669;
+  --c-dead: #94A3B8;
+  --c-border-strong: #CBD5E1;
+}
+
+.dark {
+  --c-canvas: #0B1120;
+  --c-surface: #111827;
+  --c-line: #1F2937;
+  --c-ink: #E5E7EB;
+  --c-muted: #94A3B8;
+  --c-active: #38BDF8;
+  --c-conflict: #F59E0B;
+  --c-error: #F87171;
+  --c-ok: #34D399;
+  --c-dead: #475569;
+  --c-border-strong: #334155;
+}
+
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-active: var(--c-active);
+  --color-conflict: var(--c-conflict);
+  --color-error: var(--c-error);
+  --color-ok: var(--c-ok);
+  --color-dead: var(--c-dead);
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* §1.1 motion tokens: reduced-motion collapses ALL transitions to 0ms. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--c-active);
+  outline-offset: 2px;
+}
+
+svg text {
+  user-select: none;
+}

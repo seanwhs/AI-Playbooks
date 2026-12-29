@@ -1,0 +1,68 @@
+# CI: typecheck → lint → test → build → bundle-size → GitHub Pages deploy.
+# Deploy runs only when all verification gates (§8) pass on main.
+# Note: npm is used instead of the pnpm originally sketched in the master
+# prompt (lockfile-driven `npm ci` for reproducibility) — recorded in
+# README.md under "Deviations".
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck (V1)
+        run: npm run typecheck
+
+      - name: Lint (V2)
+        run: npm run lint
+
+      - name: Tests (V3–V7, V10)
+        run: npm run test
+
+      - name: Build (V9)
+        run: npm run build
+        env:
+          # Project pages: https://<user>.github.io/<repo>/
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Bundle budgets (V8)
+        run: npm run size
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

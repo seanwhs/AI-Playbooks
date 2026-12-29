@@ -1,0 +1,8497 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 1 (cc-01) renders deterministically > scene-context-compaction-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "26.1k / 32k tok · 81%",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned"
+        },
+        {
+          "key": "tools",
+          "val": "refund-suite"
+        },
+        {
+          "key": "m1",
+          "val": "delivery date?"
+        },
+        {
+          "key": "m2",
+          "val": "warranty void?"
+        },
+        {
+          "key": "m3",
+          "val": "asked for refund"
+        },
+        {
+          "key": "m4",
+          "val": "order #A-2291"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "cold",
+      "state": "idle"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out",
+      "state": "idle"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors",
+      "state": "idle"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-turn9",
+      "label": "turn 9",
+      "x": 556,
+      "y": 152,
+      "kind": "query",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Turn 9 arrives.\\nContext is at 81% and there is no budget policy.\\nEverything rides on one ever-growing prompt.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 2 (cc-02) renders deterministically > scene-context-compaction-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "31.9k / 32k tok · 99%",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned"
+        },
+        {
+          "key": "tools",
+          "val": "refund-suite"
+        },
+        {
+          "key": "m2",
+          "val": "warranty void?"
+        },
+        {
+          "key": "m3",
+          "val": "asked for refund"
+        },
+        {
+          "key": "m4",
+          "val": "order #A-2291"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "overflow → 400",
+          "state": "spill"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "conflict"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "cold",
+      "state": "idle"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out",
+      "state": "idle"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors",
+      "state": "idle"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow",
+      "state": "conflict"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-reject",
+      "label": "400",
+      "x": 566,
+      "y": 152,
+      "kind": "flush",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "400 context_length_exceeded.\\nThe provider rejects the request before generation.\\nThe unmodified retry fails identically.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 3 (cc-03) renders deterministically > scene-context-compaction-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "budget: pinned 2.0k · rolling 24k · scratch 4k",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "m2",
+          "val": "warranty void?"
+        },
+        {
+          "key": "m3",
+          "val": "asked for refund"
+        },
+        {
+          "key": "m4",
+          "val": "order #A-2291"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "rolling window"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "cold"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Split the window: pinned prefix · rolling turns · scratch.\\nCompaction triggers at 80%, not at the cliff.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 4 (cc-04) renders deterministically > scene-context-compaction-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "22.9k / 32k tok · 71%",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "sum#1",
+          "val": "evicted m1–m3 → gist",
+          "state": "active"
+        },
+        {
+          "key": "m4",
+          "val": "order #A-2291"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "cold"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out",
+      "state": "active"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors",
+      "state": "idle"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize",
+      "state": "active"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-evict",
+      "label": "evict ×3",
+      "x": 556,
+      "y": 210,
+      "kind": "flush",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Sliding window evicts m1–m3 (−6.2k tok).\\nSafe only because the span is recoverable — next step.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 5 (cc-05) renders deterministically > scene-context-compaction-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "23.3k / 32k tok · 72%",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "sum#1",
+          "val": "intent · constraints · decisions",
+          "state": "mutated"
+        },
+        {
+          "key": "m4",
+          "val": "order #A-2291"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "cold"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out",
+      "state": "active"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize",
+      "state": "active"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-sum",
+      "label": "summary",
+      "x": 566,
+      "y": 262,
+      "kind": "write",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "One summarizer call compresses the evicted span.\\nIt records intent, constraints, decisions — navigation only.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 6 (cc-06) renders deterministically > scene-context-compaction-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "23.3k / 32k tok · cache 6.4k",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "sum#1",
+          "val": "intent · constraints · decisions",
+          "state": "mutated"
+        },
+        {
+          "key": "m4",
+          "val": "order #A-2291"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "6.4k tok cached",
+      "state": "hit"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage",
+      "state": "active"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-hit",
+      "label": "cache read",
+      "x": 700,
+      "y": 104,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Pinned prefix repeats byte-for-byte → cache hit.\\nCached reads are billed at a steep discount.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 7 (cc-07) renders deterministically > scene-context-compaction-6 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "18.7k / 32k tok · cache invalid",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "sum#1",
+          "val": "intent · constraints · decisions",
+          "state": "mutated"
+        },
+        {
+          "key": "m4",
+          "val": "evicted mid-loop",
+          "state": "dead"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "conflict"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "invalidated",
+      "state": "conflict"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage",
+      "state": "conflict"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-inval",
+      "label": "recompute",
+      "x": 700,
+      "y": 104,
+      "kind": "flush",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Evicting from the middle invalidates every cached block after it.\\nEvict from the front; append at the back.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 8 (cc-08) renders deterministically > scene-context-compaction-7 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "19.1k / 32k tok",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "sum#1",
+          "val": "…customer denied refund",
+          "state": "conflict"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "conflict"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "stale"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors",
+      "state": "idle"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim",
+      "state": "dashed"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-drift",
+      "label": "drift?",
+      "x": 566,
+      "y": 262,
+      "kind": "write",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The summary now says the customer 'denied' a refund.\\nThey requested one. Drifted prose became fact.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 9 (cc-09) renders deterministically > scene-context-compaction-8 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "20.3k / 32k tok · anchored",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "facts",
+          "val": "A-2291 · refund requested · warranty void",
+          "state": "locked"
+        },
+        {
+          "key": "sum#1",
+          "val": "navigation only",
+          "state": "idle"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "stale"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors",
+      "state": "active"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch",
+      "state": "active"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim",
+      "state": "active"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-anchor",
+      "label": "fetch",
+      "x": 700,
+      "y": 356,
+      "kind": "read",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "After every compaction, re-fetch the facts the answer must quote.\\nSummaries navigate; verbatim anchors answer.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 10 (cc-10) renders deterministically > scene-context-compaction-9 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "24.0k / 32k tok · cache warm",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "facts",
+          "val": "A-2291 · refund requested · warranty void",
+          "state": "locked"
+        },
+        {
+          "key": "sum#2",
+          "val": "gist v2 · verified",
+          "state": "hit"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        },
+        {
+          "key": "scratch",
+          "val": "empty"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "8.1k tok cached",
+      "state": "hit"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage",
+      "state": "active"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-hit2",
+      "label": "cache read",
+      "x": 700,
+      "y": 104,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: pin the contract, roll the history,\\ncompact at 80%, and never let a summary be the only copy of a fact.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > context-compaction > step 11 (cc-11) renders deterministically > scene-context-compaction-10 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "ctx-main",
+      "kind": "context-window",
+      "label": "Context Window",
+      "x": 24,
+      "y": 24,
+      "width": 520,
+      "height": 320,
+      "sublabel": "24.0k / 32k tok · cache warm",
+      "cells": [
+        {
+          "key": "sys",
+          "val": "pinned · 2.0k",
+          "state": "locked"
+        },
+        {
+          "key": "tools",
+          "val": "pinned · 1.2k",
+          "state": "locked"
+        },
+        {
+          "key": "facts",
+          "val": "A-2291 · refund requested · warranty void",
+          "state": "locked"
+        },
+        {
+          "key": "sum#2",
+          "val": "gist v2 · verified",
+          "state": "hit"
+        },
+        {
+          "key": "m5",
+          "val": "refund policy?"
+        },
+        {
+          "key": "m6",
+          "val": "agent: escalated"
+        },
+        {
+          "key": "m7",
+          "val": "form sent"
+        },
+        {
+          "key": "m8",
+          "val": "doc upload"
+        },
+        {
+          "key": "m9",
+          "val": "refund status?"
+        },
+        {
+          "key": "scratch",
+          "val": "empty"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "router",
+      "label": "Model API",
+      "x": 600,
+      "y": 36,
+      "width": 210,
+      "height": 60,
+      "sublabel": "long-context tier",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prefix Cache",
+      "x": 600,
+      "y": 132,
+      "width": 210,
+      "height": 60,
+      "sublabel": "8.1k tok cached",
+      "state": "hit"
+    },
+    {
+      "id": "summarizer",
+      "kind": "tool",
+      "label": "Summarizer",
+      "x": 600,
+      "y": 228,
+      "width": 210,
+      "height": 60,
+      "sublabel": "bounded · 380 tok out"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "KB Retriever",
+      "x": 600,
+      "y": 324,
+      "width": 210,
+      "height": 60,
+      "sublabel": "verbatim anchors"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctx-model",
+      "from": "ctx-main",
+      "to": "model",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-model-cache",
+      "from": "model",
+      "to": "cache",
+      "kind": "checkpoint",
+      "label": "usage",
+      "state": "active"
+    },
+    {
+      "id": "e-ctx-sum",
+      "from": "ctx-main",
+      "to": "summarizer",
+      "kind": "prompt-flow",
+      "label": "summarize"
+    },
+    {
+      "id": "e-model-retr",
+      "from": "model",
+      "to": "retriever",
+      "kind": "retrieval",
+      "label": "fetch"
+    },
+    {
+      "id": "e-retr-ctx",
+      "from": "retriever",
+      "to": "ctx-main",
+      "kind": "citation",
+      "label": "verbatim"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-hit2",
+      "label": "cache read",
+      "x": 700,
+      "y": 104,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: pin the contract, roll the history,\\ncompact at 80%, and never let a summary be the only copy of a fact.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > eval-regression-gate > step 1 (er-01) renders deterministically > scene-eval-regression-gate-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "suite",
+      "kind": "cache",
+      "label": "Golden Suite",
+      "x": 60,
+      "y": 80,
+      "width": 200,
+      "height": 64,
+      "sublabel": "214 pinned cases",
+      "state": "idle"
+    },
+    {
+      "id": "runner",
+      "kind": "tool",
+      "label": "Eval Runner",
+      "x": 320,
+      "y": 80,
+      "width": 180,
+      "height": 64,
+      "sublabel": "nightly",
+      "state": "conflict"
+    },
+    {
+      "id": "assert",
+      "kind": "tool",
+      "label": "Deterministic Asserts",
+      "x": 320,
+      "y": 200,
+      "width": 180,
+      "height": 64,
+      "sublabel": "schema · must-cite",
+      "state": "idle"
+    },
+    {
+      "id": "judge",
+      "kind": "judge",
+      "label": "LLM Judge",
+      "x": 320,
+      "y": 320,
+      "width": 180,
+      "height": 64,
+      "sublabel": "rubric v4",
+      "state": "idle"
+    },
+    {
+      "id": "gate",
+      "kind": "checkpoint",
+      "label": "Release Gate",
+      "x": 580,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "sublabel": "skipped",
+      "state": "idle"
+    },
+    {
+      "id": "report",
+      "kind": "message",
+      "label": "Run Receipt",
+      "x": 780,
+      "y": 150,
+      "width": 170,
+      "height": 64,
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-suite-run",
+      "from": "suite",
+      "to": "runner",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-run-assert",
+      "from": "runner",
+      "to": "assert",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-run-judge",
+      "from": "runner",
+      "to": "judge",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-assert-gate",
+      "from": "assert",
+      "to": "gate",
+      "kind": "checkpoint"
+    },
+    {
+      "id": "e-judge-gate",
+      "from": "judge",
+      "to": "gate",
+      "kind": "checkpoint"
+    },
+    {
+      "id": "e-gate-report",
+      "from": "gate",
+      "to": "report",
+      "kind": "prompt-flow",
+      "state": "conflict"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "A 'small' prompt tweak shipped on Friday.\\nRefund-answer groundedness fell 18% — support noticed first.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > eval-regression-gate > step 2 (er-02) renders deterministically > scene-eval-regression-gate-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "suite",
+      "kind": "cache",
+      "label": "Golden Suite",
+      "x": 60,
+      "y": 80,
+      "width": 200,
+      "height": 64,
+      "sublabel": "214 pinned cases",
+      "state": "idle"
+    },
+    {
+      "id": "runner",
+      "kind": "tool",
+      "label": "Eval Runner",
+      "x": 320,
+      "y": 80,
+      "width": 180,
+      "height": 64,
+      "sublabel": "nightly",
+      "state": "idle"
+    },
+    {
+      "id": "assert",
+      "kind": "tool",
+      "label": "Deterministic Asserts",
+      "x": 320,
+      "y": 200,
+      "width": 180,
+      "height": 64,
+      "sublabel": "schema · must-cite",
+      "state": "idle"
+    },
+    {
+      "id": "judge",
+      "kind": "judge",
+      "label": "LLM Judge",
+      "x": 320,
+      "y": 320,
+      "width": 180,
+      "height": 64,
+      "sublabel": "rubric v4",
+      "state": "idle"
+    },
+    {
+      "id": "gate",
+      "kind": "checkpoint",
+      "label": "Release Gate",
+      "x": 580,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "sublabel": "not wired",
+      "state": "idle"
+    },
+    {
+      "id": "report",
+      "kind": "message",
+      "label": "Run Receipt",
+      "x": 780,
+      "y": 150,
+      "width": 170,
+      "height": 64
+    }
+  ],
+  "edges": [],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Eyeballing five chats is not a gate.\\nNo fixed dataset, no rubric, no record.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > eval-regression-gate > step 3 (er-03) renders deterministically > scene-eval-regression-gate-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "suite",
+      "kind": "cache",
+      "label": "Golden Suite",
+      "x": 60,
+      "y": 80,
+      "width": 200,
+      "height": 64,
+      "sublabel": "214 pinned cases",
+      "state": "active"
+    },
+    {
+      "id": "runner",
+      "kind": "tool",
+      "label": "Eval Runner",
+      "x": 320,
+      "y": 80,
+      "width": 180,
+      "height": 64,
+      "sublabel": "nightly",
+      "state": "active"
+    },
+    {
+      "id": "assert",
+      "kind": "tool",
+      "label": "Deterministic Asserts",
+      "x": 320,
+      "y": 200,
+      "width": 180,
+      "height": 64,
+      "sublabel": "schema · must-cite",
+      "state": "active"
+    },
+    {
+      "id": "judge",
+      "kind": "judge",
+      "label": "LLM Judge",
+      "x": 320,
+      "y": 320,
+      "width": 180,
+      "height": 64,
+      "sublabel": "rubric v4",
+      "state": "active"
+    },
+    {
+      "id": "gate",
+      "kind": "checkpoint",
+      "label": "Release Gate",
+      "x": 580,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "sublabel": "pass ≥ 0.92",
+      "state": "idle"
+    },
+    {
+      "id": "report",
+      "kind": "message",
+      "label": "Run Receipt",
+      "x": 780,
+      "y": 150,
+      "width": 170,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-suite-run",
+      "from": "suite",
+      "to": "runner",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-run-assert",
+      "from": "runner",
+      "to": "assert",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-run-judge",
+      "from": "runner",
+      "to": "judge",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-assert-gate",
+      "from": "assert",
+      "to": "gate",
+      "kind": "checkpoint"
+    },
+    {
+      "id": "e-judge-gate",
+      "from": "judge",
+      "to": "gate",
+      "kind": "checkpoint"
+    },
+    {
+      "id": "e-gate-report",
+      "from": "gate",
+      "to": "report",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Golden suite: 214 pinned cases with expected fields.\\nDeterministic asserts (schema, must-cite) + a rubric-graded LLM judge.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > eval-regression-gate > step 4 (er-04) renders deterministically > scene-eval-regression-gate-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "suite",
+      "kind": "cache",
+      "label": "Golden Suite",
+      "x": 60,
+      "y": 80,
+      "width": 200,
+      "height": 64,
+      "sublabel": "214 pinned cases",
+      "state": "hit"
+    },
+    {
+      "id": "runner",
+      "kind": "tool",
+      "label": "Eval Runner",
+      "x": 320,
+      "y": 80,
+      "width": 180,
+      "height": 64,
+      "sublabel": "nightly",
+      "state": "hit"
+    },
+    {
+      "id": "assert",
+      "kind": "tool",
+      "label": "Deterministic Asserts",
+      "x": 320,
+      "y": 200,
+      "width": 180,
+      "height": 64,
+      "sublabel": "schema · must-cite",
+      "state": "hit"
+    },
+    {
+      "id": "judge",
+      "kind": "judge",
+      "label": "LLM Judge",
+      "x": 320,
+      "y": 320,
+      "width": 180,
+      "height": 64,
+      "sublabel": "rubric v4",
+      "state": "hit"
+    },
+    {
+      "id": "gate",
+      "kind": "checkpoint",
+      "label": "Release Gate",
+      "x": 580,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "sublabel": "blocked",
+      "state": "conflict"
+    },
+    {
+      "id": "report",
+      "kind": "message",
+      "label": "Run Receipt",
+      "x": 780,
+      "y": 150,
+      "width": 170,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-suite-run",
+      "from": "suite",
+      "to": "runner",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-run-assert",
+      "from": "runner",
+      "to": "assert",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-run-judge",
+      "from": "runner",
+      "to": "judge",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-assert-gate",
+      "from": "assert",
+      "to": "gate",
+      "kind": "checkpoint",
+      "state": "active"
+    },
+    {
+      "id": "e-judge-gate",
+      "from": "judge",
+      "to": "gate",
+      "kind": "checkpoint",
+      "state": "active"
+    },
+    {
+      "id": "e-gate-report",
+      "from": "gate",
+      "to": "report",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Gate math: pass rate ≥ 0.92 and zero critical regressions per slice.\\nCost per run is tracked — $0.61 last night.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > eval-regression-gate > step 5 (er-05) renders deterministically > scene-eval-regression-gate-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "suite",
+      "kind": "cache",
+      "label": "Golden Suite",
+      "x": 60,
+      "y": 80,
+      "width": 200,
+      "height": 64,
+      "sublabel": "214 pinned cases",
+      "state": "hit"
+    },
+    {
+      "id": "runner",
+      "kind": "tool",
+      "label": "Eval Runner",
+      "x": 320,
+      "y": 80,
+      "width": 180,
+      "height": 64,
+      "sublabel": "nightly",
+      "state": "hit"
+    },
+    {
+      "id": "assert",
+      "kind": "tool",
+      "label": "Deterministic Asserts",
+      "x": 320,
+      "y": 200,
+      "width": 180,
+      "height": 64,
+      "sublabel": "schema · must-cite",
+      "state": "hit"
+    },
+    {
+      "id": "judge",
+      "kind": "judge",
+      "label": "LLM Judge",
+      "x": 320,
+      "y": 320,
+      "width": 180,
+      "height": 64,
+      "sublabel": "rubric v4",
+      "state": "hit"
+    },
+    {
+      "id": "gate",
+      "kind": "checkpoint",
+      "label": "Release Gate",
+      "x": 580,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "sublabel": "blocked",
+      "state": "conflict"
+    },
+    {
+      "id": "report",
+      "kind": "message",
+      "label": "Run Receipt",
+      "x": 780,
+      "y": 150,
+      "width": 170,
+      "height": 64,
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-suite-run",
+      "from": "suite",
+      "to": "runner",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-run-assert",
+      "from": "runner",
+      "to": "assert",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-run-judge",
+      "from": "runner",
+      "to": "judge",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-assert-gate",
+      "from": "assert",
+      "to": "gate",
+      "kind": "checkpoint",
+      "state": "active"
+    },
+    {
+      "id": "e-judge-gate",
+      "from": "judge",
+      "to": "gate",
+      "kind": "checkpoint",
+      "state": "active"
+    },
+    {
+      "id": "e-gate-report",
+      "from": "gate",
+      "to": "report",
+      "kind": "prompt-flow",
+      "state": "conflict"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Gate: BLOCKED · pass_rate 0.881 < 0.92.\\nThe candidate stays in staging; the receipt explains why.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > eval-regression-gate > step 6 (er-06) renders deterministically > scene-eval-regression-gate-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "suite",
+      "kind": "cache",
+      "label": "Golden Suite",
+      "x": 60,
+      "y": 80,
+      "width": 200,
+      "height": 64,
+      "sublabel": "214 pinned cases",
+      "state": "hit"
+    },
+    {
+      "id": "runner",
+      "kind": "tool",
+      "label": "Eval Runner",
+      "x": 320,
+      "y": 80,
+      "width": 180,
+      "height": 64,
+      "sublabel": "nightly",
+      "state": "hit"
+    },
+    {
+      "id": "assert",
+      "kind": "tool",
+      "label": "Deterministic Asserts",
+      "x": 320,
+      "y": 200,
+      "width": 180,
+      "height": 64,
+      "sublabel": "schema · must-cite",
+      "state": "hit"
+    },
+    {
+      "id": "judge",
+      "kind": "judge",
+      "label": "LLM Judge",
+      "x": 320,
+      "y": 320,
+      "width": 180,
+      "height": 64,
+      "sublabel": "rubric v4",
+      "state": "hit"
+    },
+    {
+      "id": "gate",
+      "kind": "checkpoint",
+      "label": "Release Gate",
+      "x": 580,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "sublabel": "released",
+      "state": "hit"
+    },
+    {
+      "id": "report",
+      "kind": "message",
+      "label": "Run Receipt",
+      "x": 780,
+      "y": 150,
+      "width": 170,
+      "height": 64,
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-suite-run",
+      "from": "suite",
+      "to": "runner",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-run-assert",
+      "from": "runner",
+      "to": "assert",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-run-judge",
+      "from": "runner",
+      "to": "judge",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-assert-gate",
+      "from": "assert",
+      "to": "gate",
+      "kind": "checkpoint",
+      "state": "active"
+    },
+    {
+      "id": "e-judge-gate",
+      "from": "judge",
+      "to": "gate",
+      "kind": "checkpoint",
+      "state": "active"
+    },
+    {
+      "id": "e-gate-report",
+      "from": "gate",
+      "to": "report",
+      "kind": "prompt-flow",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: no deploy without the suite,\\njudges graded against rubrics, and every run leaves a receipt.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > grounding-citation-contracts > step 1 (gc-01) renders deterministically > scene-grounding-citation-contracts-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 150,
+      "height": 64,
+      "state": "active"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "Retriever",
+      "x": 260,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "top-k",
+      "state": "idle"
+    },
+    {
+      "id": "source",
+      "kind": "cache",
+      "label": "KB · v2.3",
+      "x": 260,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "chunks + metadata",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 520,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft",
+      "state": "conflict"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 520,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-retr",
+      "from": "query",
+      "to": "retriever",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-src",
+      "from": "retriever",
+      "to": "source",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-ans",
+      "from": "retriever",
+      "to": "answer",
+      "kind": "retrieval",
+      "label": "context",
+      "state": "conflict"
+    },
+    {
+      "id": "e-ans-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-src-verify",
+      "from": "source",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The answer reads confidently — and cites nothing.\\nTrust collapses after the first invented policy number.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > grounding-citation-contracts > step 2 (gc-02) renders deterministically > scene-grounding-citation-contracts-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 150,
+      "height": 64,
+      "state": "active"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "Retriever",
+      "x": 260,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "top-k",
+      "state": "idle"
+    },
+    {
+      "id": "source",
+      "kind": "cache",
+      "label": "KB · v2.3",
+      "x": 260,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "chunks + metadata",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 520,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "uncited",
+      "state": "conflict"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 520,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "off",
+      "state": "idle"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-retr",
+      "from": "query",
+      "to": "retriever",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-src",
+      "from": "retriever",
+      "to": "source",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-ans",
+      "from": "retriever",
+      "to": "answer",
+      "kind": "retrieval",
+      "label": "context"
+    },
+    {
+      "id": "e-ans-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "dashed"
+    },
+    {
+      "id": "e-src-verify",
+      "from": "source",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "A citation that doesn't resolve is decoration.\\n'Per policy §4.2' — which §4.2, of which version?",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > grounding-citation-contracts > step 3 (gc-03) renders deterministically > scene-grounding-citation-contracts-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 150,
+      "height": 64,
+      "state": "active"
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "Retriever",
+      "x": 260,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "top-k",
+      "state": "active"
+    },
+    {
+      "id": "source",
+      "kind": "cache",
+      "label": "KB · v2.3",
+      "x": 260,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "chunks + metadata",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 520,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft",
+      "state": "active"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 520,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check",
+      "state": "active"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-retr",
+      "from": "query",
+      "to": "retriever",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-retr-src",
+      "from": "retriever",
+      "to": "source",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-ans",
+      "from": "retriever",
+      "to": "answer",
+      "kind": "retrieval",
+      "label": "context",
+      "state": "active"
+    },
+    {
+      "id": "e-ans-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "active"
+    },
+    {
+      "id": "e-src-verify",
+      "from": "source",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Contract: every claim carries {source_id, version, span_quote}.\\nThe verifier resolves each citation against the retrieved set.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > grounding-citation-contracts > step 4 (gc-04) renders deterministically > scene-grounding-citation-contracts-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 150,
+      "height": 64
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "Retriever",
+      "x": 260,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "top-k",
+      "state": "active"
+    },
+    {
+      "id": "source",
+      "kind": "cache",
+      "label": "KB · v2.3",
+      "x": 260,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "chunks + metadata",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 520,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft",
+      "state": "hit"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 520,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check",
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-retr",
+      "from": "query",
+      "to": "retriever",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-src",
+      "from": "retriever",
+      "to": "source",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-ans",
+      "from": "retriever",
+      "to": "answer",
+      "kind": "retrieval",
+      "label": "context"
+    },
+    {
+      "id": "e-ans-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "active"
+    },
+    {
+      "id": "e-src-verify",
+      "from": "source",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Span quotes, not URLs: the model must quote the retrieved text.\\nUnresolvable citation → the claim is cut, not the verifier.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > grounding-citation-contracts > step 5 (gc-05) renders deterministically > scene-grounding-citation-contracts-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 150,
+      "height": 64
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "Retriever",
+      "x": 260,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "top-k",
+      "state": "active"
+    },
+    {
+      "id": "source",
+      "kind": "cache",
+      "label": "KB · v2.3",
+      "x": 260,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "chunks + metadata",
+      "state": "conflict"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 520,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "blocked",
+      "state": "conflict"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 520,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "unresolvable",
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-retr",
+      "from": "query",
+      "to": "retriever",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-src",
+      "from": "retriever",
+      "to": "source",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-ans",
+      "from": "retriever",
+      "to": "answer",
+      "kind": "retrieval",
+      "label": "context"
+    },
+    {
+      "id": "e-ans-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "conflict"
+    },
+    {
+      "id": "e-src-verify",
+      "from": "source",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve",
+      "state": "conflict"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The verifier could not resolve 'policy §4.2' in the retrieved set.\\nThe claim is cut; the answer is regenerated or blocked.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > grounding-citation-contracts > step 6 (gc-06) renders deterministically > scene-grounding-citation-contracts-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 150,
+      "height": 64
+    },
+    {
+      "id": "retriever",
+      "kind": "retriever",
+      "label": "Retriever",
+      "x": 260,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "top-k",
+      "state": "hit"
+    },
+    {
+      "id": "source",
+      "kind": "cache",
+      "label": "KB · v2.3",
+      "x": 260,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "chunks + metadata",
+      "state": "hit"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 520,
+      "y": 120,
+      "width": 190,
+      "height": 64,
+      "sublabel": "grounded",
+      "state": "hit"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 520,
+      "y": 240,
+      "width": 190,
+      "height": 64,
+      "sublabel": "4/4 resolve",
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-retr",
+      "from": "query",
+      "to": "retriever",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-src",
+      "from": "retriever",
+      "to": "source",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-retr-ans",
+      "from": "retriever",
+      "to": "answer",
+      "kind": "retrieval",
+      "label": "context"
+    },
+    {
+      "id": "e-ans-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "active"
+    },
+    {
+      "id": "e-src-verify",
+      "from": "source",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: retrieve → quote → verify → answer,\\nand block the answer when a citation cannot resolve.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > model-router-cascade > step 1 (rc-01) renders deterministically > scene-model-router-cascade-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Request",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "mixed traffic",
+      "state": "active"
+    },
+    {
+      "id": "classifier",
+      "kind": "router",
+      "label": "Complexity Classifier",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "intent · length · risk",
+      "state": "idle"
+    },
+    {
+      "id": "small",
+      "kind": "tool",
+      "label": "Small Model",
+      "x": 510,
+      "y": 50,
+      "width": 190,
+      "height": 64,
+      "sublabel": "8B · cheap",
+      "state": "idle"
+    },
+    {
+      "id": "frontier",
+      "kind": "tool",
+      "label": "Frontier Model",
+      "x": 510,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flagship tier",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 760,
+      "y": 110,
+      "width": 180,
+      "height": 64,
+      "sublabel": "routed",
+      "state": "active"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-class",
+      "from": "query",
+      "to": "classifier",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-small",
+      "from": "classifier",
+      "to": "small",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-class-front",
+      "from": "classifier",
+      "to": "frontier",
+      "kind": "fallback",
+      "label": "escalate",
+      "state": "active"
+    },
+    {
+      "id": "e-small-answer",
+      "from": "small",
+      "to": "answer",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-front-answer",
+      "from": "frontier",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Every request lands on the frontier model.\\n85% of traffic is simple lookups — frontier rates for yes/no work.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > model-router-cascade > step 2 (rc-02) renders deterministically > scene-model-router-cascade-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Request",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "mixed traffic",
+      "state": "active"
+    },
+    {
+      "id": "classifier",
+      "kind": "router",
+      "label": "Complexity Classifier",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "intent · length · risk",
+      "state": "conflict"
+    },
+    {
+      "id": "small",
+      "kind": "tool",
+      "label": "Small Model",
+      "x": 510,
+      "y": 50,
+      "width": 190,
+      "height": 64,
+      "sublabel": "8B · cheap",
+      "state": "idle"
+    },
+    {
+      "id": "frontier",
+      "kind": "tool",
+      "label": "Frontier Model",
+      "x": 510,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flagship tier",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 760,
+      "y": 110,
+      "width": 180,
+      "height": 64,
+      "sublabel": "routed",
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-class",
+      "from": "query",
+      "to": "classifier",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-small",
+      "from": "classifier",
+      "to": "small",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-class-front",
+      "from": "classifier",
+      "to": "frontier",
+      "kind": "fallback",
+      "label": "escalate"
+    },
+    {
+      "id": "e-small-answer",
+      "from": "small",
+      "to": "answer",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-front-answer",
+      "from": "frontier",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "A one-token lookup costs the same as a reasoning task.\\nAt 2M requests/day that is a $14k/mo tax for lazy routing.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > model-router-cascade > step 3 (rc-03) renders deterministically > scene-model-router-cascade-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Request",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "mixed traffic",
+      "state": "active"
+    },
+    {
+      "id": "classifier",
+      "kind": "router",
+      "label": "Complexity Classifier",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "intent · length · risk",
+      "state": "active"
+    },
+    {
+      "id": "small",
+      "kind": "tool",
+      "label": "Small Model",
+      "x": 510,
+      "y": 50,
+      "width": 190,
+      "height": 64,
+      "sublabel": "8B · cheap",
+      "state": "active"
+    },
+    {
+      "id": "frontier",
+      "kind": "tool",
+      "label": "Frontier Model",
+      "x": 510,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flagship tier",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 760,
+      "y": 110,
+      "width": 180,
+      "height": 64,
+      "sublabel": "routed"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-class",
+      "from": "query",
+      "to": "classifier",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-small",
+      "from": "classifier",
+      "to": "small",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-front",
+      "from": "classifier",
+      "to": "frontier",
+      "kind": "fallback",
+      "label": "escalate"
+    },
+    {
+      "id": "e-small-answer",
+      "from": "small",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-front-answer",
+      "from": "frontier",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "A cheap classifier reads intent, length, and risk, then routes.\\nThe small model handles the 85%.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > model-router-cascade > step 4 (rc-04) renders deterministically > scene-model-router-cascade-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Request",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "mixed traffic"
+    },
+    {
+      "id": "classifier",
+      "kind": "router",
+      "label": "Complexity Classifier",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "intent · length · risk",
+      "state": "active"
+    },
+    {
+      "id": "small",
+      "kind": "tool",
+      "label": "Small Model",
+      "x": 510,
+      "y": 50,
+      "width": 190,
+      "height": 64,
+      "sublabel": "conf 0.52",
+      "state": "conflict"
+    },
+    {
+      "id": "frontier",
+      "kind": "tool",
+      "label": "Frontier Model",
+      "x": 510,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flagship tier",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 760,
+      "y": 110,
+      "width": 180,
+      "height": 64,
+      "sublabel": "routed"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-class",
+      "from": "query",
+      "to": "classifier",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-class-small",
+      "from": "classifier",
+      "to": "small",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-front",
+      "from": "classifier",
+      "to": "frontier",
+      "kind": "fallback",
+      "label": "conf < 0.60",
+      "state": "active"
+    },
+    {
+      "id": "e-small-answer",
+      "from": "small",
+      "to": "answer",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-front-answer",
+      "from": "frontier",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Escalate on low confidence, not on failure.\\nA graded handoff beats a blind retry on the big model.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > model-router-cascade > step 5 (rc-05) renders deterministically > scene-model-router-cascade-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Request",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "mixed traffic",
+      "state": "active"
+    },
+    {
+      "id": "classifier",
+      "kind": "router",
+      "label": "Complexity Classifier",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "intent · length · risk",
+      "state": "conflict"
+    },
+    {
+      "id": "small",
+      "kind": "tool",
+      "label": "Small Model",
+      "x": 510,
+      "y": 50,
+      "width": 190,
+      "height": 64,
+      "sublabel": "conf 0.41",
+      "state": "conflict"
+    },
+    {
+      "id": "frontier",
+      "kind": "tool",
+      "label": "Frontier Model",
+      "x": 510,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flagship tier",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 760,
+      "y": 110,
+      "width": 180,
+      "height": 64,
+      "sublabel": "routed",
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-class",
+      "from": "query",
+      "to": "classifier",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-small",
+      "from": "classifier",
+      "to": "small",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-front",
+      "from": "classifier",
+      "to": "frontier",
+      "kind": "fallback",
+      "label": "escalate"
+    },
+    {
+      "id": "e-small-answer",
+      "from": "small",
+      "to": "answer",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-front-answer",
+      "from": "frontier",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "A high-risk refund-draft slipped to the small tier on a stale risk label.\\nThe audit log caught the misroute — evals can now retrain the classifier.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > model-router-cascade > step 6 (rc-06) renders deterministically > scene-model-router-cascade-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Request",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "mixed traffic"
+    },
+    {
+      "id": "classifier",
+      "kind": "router",
+      "label": "Complexity Classifier",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "intent · length · risk",
+      "state": "hit"
+    },
+    {
+      "id": "small",
+      "kind": "tool",
+      "label": "Small Model",
+      "x": 510,
+      "y": 50,
+      "width": 190,
+      "height": 64,
+      "sublabel": "8B · cheap",
+      "state": "hit"
+    },
+    {
+      "id": "frontier",
+      "kind": "tool",
+      "label": "Frontier Model",
+      "x": 510,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flagship tier",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 760,
+      "y": 110,
+      "width": 180,
+      "height": 64,
+      "sublabel": "routed",
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-class",
+      "from": "query",
+      "to": "classifier",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-class-small",
+      "from": "classifier",
+      "to": "small",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-class-front",
+      "from": "classifier",
+      "to": "frontier",
+      "kind": "fallback",
+      "label": "escalate"
+    },
+    {
+      "id": "e-small-answer",
+      "from": "small",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-front-answer",
+      "from": "frontier",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: classify first, reserve frontier for escalation,\\nand log every routing decision so evals can audit it.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > planner-executor-loops > step 1 (pe-01) renders deterministically > scene-planner-executor-loops-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "message",
+      "label": "Task Brief",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "goal + budget",
+      "state": "active"
+    },
+    {
+      "id": "planner",
+      "kind": "tool",
+      "label": "Planner",
+      "x": 260,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "typed steps",
+      "state": "conflict"
+    },
+    {
+      "id": "executor",
+      "kind": "tool",
+      "label": "Executor",
+      "x": 260,
+      "y": 220,
+      "width": 190,
+      "height": 64,
+      "sublabel": "one step at a time",
+      "state": "conflict"
+    },
+    {
+      "id": "observer",
+      "kind": "judge",
+      "label": "Observer",
+      "x": 520,
+      "y": 150,
+      "width": 190,
+      "height": 64,
+      "sublabel": "criteria check",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Result",
+      "x": 770,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-task-plan",
+      "from": "task",
+      "to": "planner",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-plan-exec",
+      "from": "planner",
+      "to": "executor",
+      "kind": "tool-call",
+      "label": "step n",
+      "state": "conflict"
+    },
+    {
+      "id": "e-exec-obs",
+      "from": "executor",
+      "to": "observer",
+      "kind": "retrieval",
+      "label": "observation"
+    },
+    {
+      "id": "e-obs-plan",
+      "from": "observer",
+      "to": "planner",
+      "kind": "fallback",
+      "label": "revise"
+    },
+    {
+      "id": "e-obs-answer",
+      "from": "observer",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "done"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "One giant prompt plans and acts in a single breath.\\nBy step 4 the model has forgotten step 1.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > planner-executor-loops > step 2 (pe-02) renders deterministically > scene-planner-executor-loops-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "message",
+      "label": "Task Brief",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "goal + budget",
+      "state": "active"
+    },
+    {
+      "id": "planner",
+      "kind": "tool",
+      "label": "Planner",
+      "x": 260,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "typed steps",
+      "state": "conflict"
+    },
+    {
+      "id": "executor",
+      "kind": "tool",
+      "label": "Executor",
+      "x": 260,
+      "y": 220,
+      "width": 190,
+      "height": 64,
+      "sublabel": "one step at a time",
+      "state": "conflict"
+    },
+    {
+      "id": "observer",
+      "kind": "judge",
+      "label": "Observer",
+      "x": 520,
+      "y": 150,
+      "width": 190,
+      "height": 64,
+      "sublabel": "criteria check",
+      "state": "conflict"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Result",
+      "x": 770,
+      "y": 150,
+      "width": 180,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-task-plan",
+      "from": "task",
+      "to": "planner",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-plan-exec",
+      "from": "planner",
+      "to": "executor",
+      "kind": "tool-call",
+      "label": "step n",
+      "state": "conflict"
+    },
+    {
+      "id": "e-exec-obs",
+      "from": "executor",
+      "to": "observer",
+      "kind": "retrieval",
+      "label": "observation"
+    },
+    {
+      "id": "e-obs-plan",
+      "from": "observer",
+      "to": "planner",
+      "kind": "fallback",
+      "label": "revise",
+      "state": "conflict"
+    },
+    {
+      "id": "e-obs-answer",
+      "from": "observer",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "done"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "No stop condition: the loop re-plans forever.\\nMax steps? Nobody set one.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > planner-executor-loops > step 3 (pe-03) renders deterministically > scene-planner-executor-loops-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "message",
+      "label": "Task Brief",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "goal + budget",
+      "state": "active"
+    },
+    {
+      "id": "planner",
+      "kind": "tool",
+      "label": "Planner",
+      "x": 260,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "typed steps",
+      "state": "active"
+    },
+    {
+      "id": "executor",
+      "kind": "tool",
+      "label": "Executor",
+      "x": 260,
+      "y": 220,
+      "width": 190,
+      "height": 64,
+      "sublabel": "one step at a time",
+      "state": "active"
+    },
+    {
+      "id": "observer",
+      "kind": "judge",
+      "label": "Observer",
+      "x": 520,
+      "y": 150,
+      "width": 190,
+      "height": 64,
+      "sublabel": "criteria check",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Result",
+      "x": 770,
+      "y": 150,
+      "width": 180,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-task-plan",
+      "from": "task",
+      "to": "planner",
+      "kind": "prompt-flow",
+      "state": "active"
+    },
+    {
+      "id": "e-plan-exec",
+      "from": "planner",
+      "to": "executor",
+      "kind": "tool-call",
+      "label": "step n",
+      "state": "active"
+    },
+    {
+      "id": "e-exec-obs",
+      "from": "executor",
+      "to": "observer",
+      "kind": "retrieval",
+      "label": "observation",
+      "state": "active"
+    },
+    {
+      "id": "e-obs-plan",
+      "from": "observer",
+      "to": "planner",
+      "kind": "fallback",
+      "label": "revise"
+    },
+    {
+      "id": "e-obs-answer",
+      "from": "observer",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "done"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Typed plan steps: {id, action, args, done_criteria}.\\nThe executor runs one step; the observer grades it.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > planner-executor-loops > step 4 (pe-04) renders deterministically > scene-planner-executor-loops-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "message",
+      "label": "Task Brief",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "goal + budget"
+    },
+    {
+      "id": "planner",
+      "kind": "tool",
+      "label": "Planner",
+      "x": 260,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "plan v2",
+      "state": "mutated"
+    },
+    {
+      "id": "executor",
+      "kind": "tool",
+      "label": "Executor",
+      "x": 260,
+      "y": 220,
+      "width": 190,
+      "height": 64,
+      "sublabel": "one step at a time",
+      "state": "active"
+    },
+    {
+      "id": "observer",
+      "kind": "judge",
+      "label": "Observer",
+      "x": 520,
+      "y": 150,
+      "width": 190,
+      "height": 64,
+      "sublabel": "criteria check",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Result",
+      "x": 770,
+      "y": 150,
+      "width": 180,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-task-plan",
+      "from": "task",
+      "to": "planner",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-plan-exec",
+      "from": "planner",
+      "to": "executor",
+      "kind": "tool-call",
+      "label": "s2b",
+      "state": "active"
+    },
+    {
+      "id": "e-exec-obs",
+      "from": "executor",
+      "to": "observer",
+      "kind": "retrieval",
+      "label": "observation",
+      "state": "active"
+    },
+    {
+      "id": "e-obs-plan",
+      "from": "observer",
+      "to": "planner",
+      "kind": "fallback",
+      "label": "revise 1/1",
+      "state": "active"
+    },
+    {
+      "id": "e-obs-answer",
+      "from": "observer",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "done"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Stop conditions: max 5 steps, $0.05 budget,\\nrevise only when done_criteria fails.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > planner-executor-loops > step 5 (pe-05) renders deterministically > scene-planner-executor-loops-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "message",
+      "label": "Task Brief",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "goal + budget",
+      "state": "active"
+    },
+    {
+      "id": "planner",
+      "kind": "tool",
+      "label": "Planner",
+      "x": 260,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "revises 3/3",
+      "state": "conflict"
+    },
+    {
+      "id": "executor",
+      "kind": "tool",
+      "label": "Executor",
+      "x": 260,
+      "y": 220,
+      "width": 190,
+      "height": 64,
+      "sublabel": "one step at a time",
+      "state": "conflict"
+    },
+    {
+      "id": "observer",
+      "kind": "judge",
+      "label": "Observer",
+      "x": 520,
+      "y": 150,
+      "width": 190,
+      "height": 64,
+      "sublabel": "criteria check",
+      "state": "conflict"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Result",
+      "x": 770,
+      "y": 150,
+      "width": 180,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-task-plan",
+      "from": "task",
+      "to": "planner",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-plan-exec",
+      "from": "planner",
+      "to": "executor",
+      "kind": "tool-call",
+      "label": "step n",
+      "state": "conflict"
+    },
+    {
+      "id": "e-exec-obs",
+      "from": "executor",
+      "to": "observer",
+      "kind": "retrieval",
+      "label": "observation"
+    },
+    {
+      "id": "e-obs-plan",
+      "from": "observer",
+      "to": "planner",
+      "kind": "fallback",
+      "label": "revise 3/3",
+      "state": "conflict"
+    },
+    {
+      "id": "e-obs-answer",
+      "from": "observer",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "done"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Criteria kept failing and the revise budget ran out.\\nThe task parks with a partial report instead of looping forever.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > planner-executor-loops > step 6 (pe-06) renders deterministically > scene-planner-executor-loops-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "message",
+      "label": "Task Brief",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "goal + budget"
+    },
+    {
+      "id": "planner",
+      "kind": "tool",
+      "label": "Planner",
+      "x": 260,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "plan v2 ✓",
+      "state": "hit"
+    },
+    {
+      "id": "executor",
+      "kind": "tool",
+      "label": "Executor",
+      "x": 260,
+      "y": 220,
+      "width": 190,
+      "height": 64,
+      "sublabel": "one step at a time",
+      "state": "hit"
+    },
+    {
+      "id": "observer",
+      "kind": "judge",
+      "label": "Observer",
+      "x": 520,
+      "y": 150,
+      "width": 190,
+      "height": 64,
+      "sublabel": "criteria check",
+      "state": "hit"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Result",
+      "x": 770,
+      "y": 150,
+      "width": 180,
+      "height": 64,
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-task-plan",
+      "from": "task",
+      "to": "planner",
+      "kind": "prompt-flow"
+    },
+    {
+      "id": "e-plan-exec",
+      "from": "planner",
+      "to": "executor",
+      "kind": "tool-call",
+      "label": "step n"
+    },
+    {
+      "id": "e-exec-obs",
+      "from": "executor",
+      "to": "observer",
+      "kind": "retrieval",
+      "label": "observation",
+      "state": "active"
+    },
+    {
+      "id": "e-obs-plan",
+      "from": "observer",
+      "to": "planner",
+      "kind": "fallback",
+      "label": "revise"
+    },
+    {
+      "id": "e-obs-answer",
+      "from": "observer",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "done",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: plan → execute → observe as separate roles,\\ntyped steps, hard budgets, revise only against criteria.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 1 (rg-01) renders deterministically > scene-rag-hybrid-drift-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\""
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "active"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3",
+      "state": "idle"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "idle"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "idle"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "cross-encoder"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-c41",
+      "label": "c#41 · v1.2",
+      "x": 470,
+      "y": 88,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Semantic neighbors aren't version neighbors.\\nDense-only top-k returns v1.2 pages for a v2.3 question.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 2 (rg-02) renders deterministically > scene-rag-hybrid-drift-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\"",
+      "state": "active"
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "conflict"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "idle"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "idle"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "cross-encoder"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "v1.2 quota",
+      "state": "conflict"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k",
+      "state": "conflict"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-wrong",
+      "label": "v1.2 page",
+      "x": 700,
+      "y": 106,
+      "kind": "read",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Draft cites the v1.2 quota page (2,400 rpm).\\nv2.3 raised it to 10,000 rpm. Confidence: 0.86.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 3 (rg-03) renders deterministically > scene-rag-hybrid-drift-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\"",
+      "state": "active"
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "active"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "active"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "idle"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "cross-encoder"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-lex",
+      "label": "c#88 · v2.3",
+      "x": 470,
+      "y": 198,
+      "kind": "read",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Add a lexical channel: BM25 hits \\"v2.3\\" exactly.\\nExact tokens survive where embeddings blur.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 4 (rg-04) renders deterministically > scene-rag-hybrid-drift-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\"",
+      "state": "active"
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "active"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3",
+      "state": "active"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "active"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "active"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "cross-encoder"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list",
+      "state": "active"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list",
+      "state": "active"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-r88",
+      "label": "c#88 · v2.3",
+      "x": 500,
+      "y": 146,
+      "kind": "read",
+      "state": "moving"
+    },
+    {
+      "id": "t-r41",
+      "label": "c#41 · v1.2",
+      "x": 500,
+      "y": 174,
+      "kind": "read",
+      "state": "waiting"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Reciprocal-rank fusion merges both lists.\\nThe v2.3 chunk surfaces; v1.2 noise stays in the pool.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 5 (rg-05) renders deterministically > scene-rag-hybrid-drift-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\""
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "active"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3",
+      "state": "active"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "active"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "active"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "score 0.35 floor",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool",
+      "state": "active"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-pass",
+      "label": "c#88 · 0.81 ✓",
+      "x": 692,
+      "y": 146,
+      "kind": "read",
+      "state": "done"
+    },
+    {
+      "id": "t-cut",
+      "label": "c#41 · 0.22 ✗",
+      "x": 692,
+      "y": 174,
+      "kind": "flush",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The reranker reads query + chunk jointly.\\nCut at k=6 and score ≥ 0.35 — beyond that is latency.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 6 (rg-06) renders deterministically > scene-rag-hybrid-drift-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\""
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "chunk overlap",
+      "state": "mutated",
+      "cells": [
+        {
+          "key": "kb-221",
+          "val": "rpm table · rows 1–6"
+        },
+        {
+          "key": "kb-222",
+          "val": "rows 7–12 · overlap",
+          "state": "active"
+        },
+        {
+          "key": "kb-223",
+          "val": "overlap window",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "chunk heal",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval",
+      "state": "active"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "A 512-token cut split the quota table.\\nOverlap windows + heading-aware boundaries heal joins.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 7 (rg-07) renders deterministically > scene-rag-hybrid-drift-6 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\""
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "active"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3",
+      "state": "active"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "active"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "active"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "top 0.31 < 0.35",
+      "state": "conflict"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "abstain"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool",
+      "state": "active"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-abstain",
+      "label": "abstain",
+      "x": 692,
+      "y": 150,
+      "kind": "flush",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "When nothing clears the cutoff, say so and widen or escalate.\\nAn abstention is a correct answer to a bad retrieval.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 8 (rg-08) renders deterministically > scene-rag-hybrid-drift-7 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\"",
+      "state": "active"
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "freshness check",
+      "state": "conflict",
+      "cells": [
+        {
+          "key": "kb-221",
+          "val": "slug moved 2d ago",
+          "state": "conflict"
+        },
+        {
+          "key": "kb-222",
+          "val": "fresh",
+          "state": "hit"
+        }
+      ]
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "conflict"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "cross-encoder"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval",
+      "state": "conflict"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list",
+      "state": "conflict"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-stale",
+      "label": "stale slug",
+      "x": 470,
+      "y": 198,
+      "kind": "flush",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The v2.3 page was renamed; the lexical hit still points at the old slug.\\nFreshness metadata + reindex caught it at query time.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 9 (rg-09) renders deterministically > scene-rag-hybrid-drift-8 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\""
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "active"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3",
+      "state": "active"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "active"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "active"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "cross-encoder",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "draft",
+      "state": "active"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "citation check",
+      "state": "active"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "active"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve",
+      "state": "active"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-cite",
+      "label": "cite kb-221",
+      "x": 692,
+      "y": 286,
+      "kind": "read",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Every claim ships with {chunk_id, version, span_quote}.\\nThe verifier blocks the answer if a citation does not resolve.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 10 (rg-10) renders deterministically > scene-rag-hybrid-drift-9 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\""
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "hit"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3",
+      "state": "hit"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "hit"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "active"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "2/2 resolve",
+      "state": "hit"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "grounded 0.97",
+      "state": "hit"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "4/4 cited",
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k",
+      "state": "active"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "active"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-cited",
+      "label": "cited 4/4",
+      "x": 692,
+      "y": 160,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Hybrid first, rerank second, cutoff third.\\nCite or abstain — never paraphrase from memory.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > rag-hybrid-drift > step 11 (rg-11) renders deterministically > scene-rag-hybrid-drift-10 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "\\"quota for v2.3?\\""
+    },
+    {
+      "id": "dense",
+      "kind": "retriever",
+      "label": "Dense Retriever",
+      "x": 250,
+      "y": 60,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large · top 40",
+      "state": "hit"
+    },
+    {
+      "id": "store",
+      "kind": "cache",
+      "label": "KB Index",
+      "x": 250,
+      "y": 270,
+      "width": 190,
+      "height": 150,
+      "sublabel": "index v2.3",
+      "state": "hit"
+    },
+    {
+      "id": "lexical",
+      "kind": "retriever",
+      "label": "Lexical (BM25)",
+      "x": 250,
+      "y": 170,
+      "width": 190,
+      "height": 64,
+      "sublabel": "exact keywords",
+      "state": "hit"
+    },
+    {
+      "id": "fusion",
+      "kind": "router",
+      "label": "RRF Fusion",
+      "x": 510,
+      "y": 130,
+      "width": 170,
+      "height": 64,
+      "sublabel": "k = 60",
+      "state": "active"
+    },
+    {
+      "id": "reranker",
+      "kind": "judge",
+      "label": "Reranker",
+      "x": 510,
+      "y": 250,
+      "width": 170,
+      "height": 64,
+      "sublabel": "2/2 resolve",
+      "state": "hit"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 740,
+      "y": 130,
+      "width": 190,
+      "height": 64,
+      "sublabel": "grounded 0.97",
+      "state": "hit"
+    },
+    {
+      "id": "verifier",
+      "kind": "judge",
+      "label": "Verifier",
+      "x": 740,
+      "y": 260,
+      "width": 190,
+      "height": 64,
+      "sublabel": "4/4 cited",
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-dense",
+      "from": "query",
+      "to": "dense",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-q-lex",
+      "from": "query",
+      "to": "lexical",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-store",
+      "from": "dense",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-lex-store",
+      "from": "lexical",
+      "to": "store",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-dense-fusion",
+      "from": "dense",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "dense list"
+    },
+    {
+      "id": "e-lex-fusion",
+      "from": "lexical",
+      "to": "fusion",
+      "kind": "retrieval",
+      "label": "lexical list"
+    },
+    {
+      "id": "e-fusion-rerank",
+      "from": "fusion",
+      "to": "reranker",
+      "kind": "prompt-flow",
+      "label": "RRF pool"
+    },
+    {
+      "id": "e-rerank-answer",
+      "from": "reranker",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "label": "top-k",
+      "state": "active"
+    },
+    {
+      "id": "e-answer-verify",
+      "from": "answer",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "claims",
+      "state": "active"
+    },
+    {
+      "id": "e-store-verify",
+      "from": "store",
+      "to": "verifier",
+      "kind": "citation",
+      "label": "resolve"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-cited",
+      "label": "cited 4/4",
+      "x": 692,
+      "y": 160,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "□ Lexical + dense + RRF fusion\\n□ Rerank with k-cut and score floor\\n□ Overlap on structural boundaries\\n□ Freshness filter + citation verifier",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > semantic-cache-hit > step 1 (sc-01) renders deterministically > scene-semantic-cache-hit-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "paraphrases",
+      "state": "active"
+    },
+    {
+      "id": "embed",
+      "kind": "tool",
+      "label": "Embed Query",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Semantic Cache",
+      "x": 510,
+      "y": 60,
+      "width": 200,
+      "height": 64,
+      "sublabel": "exact-key only",
+      "state": "conflict"
+    },
+    {
+      "id": "model",
+      "kind": "tool",
+      "label": "Model API",
+      "x": 510,
+      "y": 180,
+      "width": 200,
+      "height": 64,
+      "sublabel": "full pipeline",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 770,
+      "y": 120,
+      "width": 180,
+      "height": 64,
+      "state": "active"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-embed",
+      "from": "query",
+      "to": "embed",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-embed-cache",
+      "from": "embed",
+      "to": "cache",
+      "kind": "retrieval",
+      "label": "lookup"
+    },
+    {
+      "id": "e-embed-model",
+      "from": "embed",
+      "to": "model",
+      "kind": "prompt-flow",
+      "label": "miss",
+      "state": "active"
+    },
+    {
+      "id": "e-cache-answer",
+      "from": "cache",
+      "to": "answer",
+      "kind": "citation",
+      "label": "cached"
+    },
+    {
+      "id": "e-model-answer",
+      "from": "model",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The same question paraphrased 40 ways re-runs the full pipeline.\\nExact-match caching never fires.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > semantic-cache-hit > step 2 (sc-02) renders deterministically > scene-semantic-cache-hit-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "paraphrases",
+      "state": "active"
+    },
+    {
+      "id": "embed",
+      "kind": "tool",
+      "label": "Embed Query",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Semantic Cache",
+      "x": 510,
+      "y": 60,
+      "width": 200,
+      "height": 64,
+      "sublabel": "string equality",
+      "state": "conflict"
+    },
+    {
+      "id": "model",
+      "kind": "tool",
+      "label": "Model API",
+      "x": 510,
+      "y": 180,
+      "width": 200,
+      "height": 64,
+      "sublabel": "full pipeline",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 770,
+      "y": 120,
+      "width": 180,
+      "height": 64,
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-embed",
+      "from": "query",
+      "to": "embed",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-embed-cache",
+      "from": "embed",
+      "to": "cache",
+      "kind": "retrieval",
+      "label": "lookup"
+    },
+    {
+      "id": "e-embed-model",
+      "from": "embed",
+      "to": "model",
+      "kind": "prompt-flow",
+      "label": "miss",
+      "state": "active"
+    },
+    {
+      "id": "e-cache-answer",
+      "from": "cache",
+      "to": "answer",
+      "kind": "citation",
+      "label": "cached"
+    },
+    {
+      "id": "e-model-answer",
+      "from": "model",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "'How do I reset my key?' vs 'reset api key how?' —\\nstring equality misses; both embed to the same point.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > semantic-cache-hit > step 3 (sc-03) renders deterministically > scene-semantic-cache-hit-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "paraphrases",
+      "state": "active"
+    },
+    {
+      "id": "embed",
+      "kind": "tool",
+      "label": "Embed Query",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Semantic Cache",
+      "x": 510,
+      "y": 60,
+      "width": 200,
+      "height": 64,
+      "sublabel": "cos 0.97 ✓",
+      "state": "hit"
+    },
+    {
+      "id": "model",
+      "kind": "tool",
+      "label": "Model API",
+      "x": 510,
+      "y": 180,
+      "width": 200,
+      "height": 64,
+      "sublabel": "full pipeline",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 770,
+      "y": 120,
+      "width": 180,
+      "height": 64,
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-embed",
+      "from": "query",
+      "to": "embed",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-embed-cache",
+      "from": "embed",
+      "to": "cache",
+      "kind": "retrieval",
+      "label": "lookup",
+      "state": "active"
+    },
+    {
+      "id": "e-embed-model",
+      "from": "embed",
+      "to": "model",
+      "kind": "prompt-flow",
+      "label": "miss"
+    },
+    {
+      "id": "e-cache-answer",
+      "from": "cache",
+      "to": "answer",
+      "kind": "citation",
+      "label": "cached",
+      "state": "active"
+    },
+    {
+      "id": "e-model-answer",
+      "from": "model",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Embed the query; cosine ≥ 0.94 against a cached entry → serve it.\\nStamp every entry with the KB version.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > semantic-cache-hit > step 4 (sc-04) renders deterministically > scene-semantic-cache-hit-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "paraphrases",
+      "state": "active"
+    },
+    {
+      "id": "embed",
+      "kind": "tool",
+      "label": "Embed Query",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Semantic Cache",
+      "x": 510,
+      "y": 60,
+      "width": 200,
+      "height": 64,
+      "sublabel": "stale · v2.2",
+      "state": "dead"
+    },
+    {
+      "id": "model",
+      "kind": "tool",
+      "label": "Model API",
+      "x": 510,
+      "y": 180,
+      "width": 200,
+      "height": 64,
+      "sublabel": "full pipeline",
+      "state": "active"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 770,
+      "y": 120,
+      "width": 180,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-embed",
+      "from": "query",
+      "to": "embed",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-embed-cache",
+      "from": "embed",
+      "to": "cache",
+      "kind": "retrieval",
+      "label": "lookup"
+    },
+    {
+      "id": "e-embed-model",
+      "from": "embed",
+      "to": "model",
+      "kind": "prompt-flow",
+      "label": "miss",
+      "state": "active"
+    },
+    {
+      "id": "e-cache-answer",
+      "from": "cache",
+      "to": "answer",
+      "kind": "citation",
+      "label": "cached"
+    },
+    {
+      "id": "e-model-answer",
+      "from": "model",
+      "to": "answer",
+      "kind": "prompt-flow",
+      "state": "active"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Similarity thresholds trade hit-rate for correctness.\\nTTL + version stamps evict on KB change, not on timers alone.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > semantic-cache-hit > step 5 (sc-05) renders deterministically > scene-semantic-cache-hit-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "paraphrases",
+      "state": "active"
+    },
+    {
+      "id": "embed",
+      "kind": "tool",
+      "label": "Embed Query",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large",
+      "state": "active"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Semantic Cache",
+      "x": 510,
+      "y": 60,
+      "width": 200,
+      "height": 64,
+      "sublabel": "cos 0.95 · wrong intent",
+      "state": "conflict"
+    },
+    {
+      "id": "model",
+      "kind": "tool",
+      "label": "Model API",
+      "x": 510,
+      "y": 180,
+      "width": 200,
+      "height": 64,
+      "sublabel": "full pipeline",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 770,
+      "y": 120,
+      "width": 180,
+      "height": 64,
+      "state": "conflict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-embed",
+      "from": "query",
+      "to": "embed",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-embed-cache",
+      "from": "embed",
+      "to": "cache",
+      "kind": "retrieval",
+      "label": "lookup",
+      "state": "active"
+    },
+    {
+      "id": "e-embed-model",
+      "from": "embed",
+      "to": "model",
+      "kind": "prompt-flow",
+      "label": "miss"
+    },
+    {
+      "id": "e-cache-answer",
+      "from": "cache",
+      "to": "answer",
+      "kind": "citation",
+      "label": "cached",
+      "state": "conflict"
+    },
+    {
+      "id": "e-model-answer",
+      "from": "model",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "cos 0.95 served an entry for a different question.\\n'reset my key' is not 'revoke a compromised key' — a false hit.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > semantic-cache-hit > step 6 (sc-06) renders deterministically > scene-semantic-cache-hit-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "kind": "message",
+      "label": "User Query",
+      "x": 24,
+      "y": 190,
+      "width": 160,
+      "height": 64,
+      "sublabel": "paraphrases"
+    },
+    {
+      "id": "embed",
+      "kind": "tool",
+      "label": "Embed Query",
+      "x": 240,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "bge-large",
+      "state": "hit"
+    },
+    {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Semantic Cache",
+      "x": 510,
+      "y": 60,
+      "width": 200,
+      "height": 64,
+      "sublabel": "v2.4 ✓",
+      "state": "hit"
+    },
+    {
+      "id": "model",
+      "kind": "tool",
+      "label": "Model API",
+      "x": 510,
+      "y": 180,
+      "width": 200,
+      "height": 64,
+      "sublabel": "full pipeline",
+      "state": "idle"
+    },
+    {
+      "id": "answer",
+      "kind": "message",
+      "label": "Answer",
+      "x": 770,
+      "y": 120,
+      "width": 180,
+      "height": 64,
+      "state": "hit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-q-embed",
+      "from": "query",
+      "to": "embed",
+      "kind": "retrieval"
+    },
+    {
+      "id": "e-embed-cache",
+      "from": "embed",
+      "to": "cache",
+      "kind": "retrieval",
+      "label": "lookup",
+      "state": "active"
+    },
+    {
+      "id": "e-embed-model",
+      "from": "embed",
+      "to": "model",
+      "kind": "prompt-flow",
+      "label": "miss"
+    },
+    {
+      "id": "e-cache-answer",
+      "from": "cache",
+      "to": "answer",
+      "kind": "citation",
+      "label": "cached",
+      "state": "active"
+    },
+    {
+      "id": "e-model-answer",
+      "from": "model",
+      "to": "answer",
+      "kind": "prompt-flow"
+    }
+  ],
+  "tokens": [],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: cache idempotent reads only, version-stamp entries,\\nand invalidate on writes — never on vibes.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 1 (tl-01) renders deterministically > scene-tool-loop-deadlock-0 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "active"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "conflict"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "conflict"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "idle"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args",
+      "state": "active"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec",
+      "state": "conflict"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-req1",
+      "label": "req #1",
+      "x": 240,
+      "y": 110,
+      "kind": "tool-req",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The refund call 500s.\\nThe agent resends the identical payload — same failure, new bill.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 2 (tl-02) renders deterministically > scene-tool-loop-deadlock-1 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "conflict"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "conflict"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "conflict"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "idle"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec",
+      "state": "conflict"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-storm",
+      "label": "req ×6 / 10s",
+      "x": 240,
+      "y": 110,
+      "kind": "tool-req",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Six calls in ten seconds against a hard-down API.\\nThe loop has no stop condition.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 3 (tl-03) renders deterministically > scene-tool-loop-deadlock-2 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "active"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "active"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "idle"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "idle"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args",
+      "state": "active"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-bad",
+      "label": "{bad args}",
+      "x": 240,
+      "y": 110,
+      "kind": "tool-req",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "JSON-schema-validate arguments before any network call.\\nMalformed calls die locally for free.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 4 (tl-04) renders deterministically > scene-tool-loop-deadlock-3 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "idle"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "active"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "conflict"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "idle"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "typed 4xx",
+      "state": "conflict"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-err",
+      "label": "retryable: false",
+      "x": 470,
+      "y": 110,
+      "kind": "flush",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Typed errors carry {code, retryable, correlation_id}.\\nNon-retryable stops the loop; retryable schedules backoff.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 5 (tl-05) renders deterministically > scene-tool-loop-deadlock-4 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "active"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "active"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "active"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "hit"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec",
+      "state": "active"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key",
+      "state": "active"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-idem",
+      "label": "idem:A-2291",
+      "x": 470,
+      "y": 220,
+      "kind": "write",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Same logical write → same idempotency key.\\nReplays collapse server-side; no double refunds.",
+    "tone": "info"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 6 (tl-06) renders deterministically > scene-tool-loop-deadlock-5 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "active"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "active"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "idle"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "attempt 3 · 1.6s",
+      "state": "conflict"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-backoff",
+      "label": "deadline 8s",
+      "x": 400,
+      "y": 110,
+      "kind": "flush",
+      "state": "waiting"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Exponential backoff with jitter, capped retries,\\none deadline for the whole flow.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 7 (tl-07) renders deterministically > scene-tool-loop-deadlock-6 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "idle"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "active"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "dead"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "idle"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "OPEN · 3 fails",
+      "state": "conflict"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec",
+      "state": "dashed"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures",
+      "state": "active"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-open",
+      "label": "OPEN",
+      "x": 350,
+      "y": 310,
+      "kind": "flush",
+      "state": "blocked"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Three consecutive failures open the circuit.\\nHalf-open lets one probe through before closing.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 8 (tl-08) renders deterministically > scene-tool-loop-deadlock-7 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "idle"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "active"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "hit"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "hit"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "OPEN · probe",
+      "state": "conflict"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key",
+      "state": "active"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-replay",
+      "label": "replay → receipt",
+      "x": 470,
+      "y": 220,
+      "kind": "write",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "The charge succeeded but the response was lost.\\nIdempotent replay returns the original receipt — no double charge.",
+    "tone": "warn"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 9 (tl-09) renders deterministically > scene-tool-loop-deadlock-8 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "idle"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "idle"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "dead"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "OPEN",
+      "state": "conflict"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached",
+      "state": "active"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate",
+      "state": "active"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-esc",
+      "label": "escalate",
+      "x": 470,
+      "y": 350,
+      "kind": "flush",
+      "state": "moving"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Frontier fallback also failed — circuit stays open.\\nEscalate to the human queue with full trace context.",
+    "tone": "error"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 10 (tl-10) renders deterministically > scene-tool-loop-deadlock-9 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "active"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "hit"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "hit"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "hit"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed ✓",
+      "state": "hit"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args",
+      "state": "active"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec",
+      "state": "active"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-ok",
+      "label": "closed ✓",
+      "x": 350,
+      "y": 310,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "Decision rule: validate first, type your errors, key your writes,\\ncap retries with a deadline — let the breaker spend failures wisely.",
+    "tone": "ok"
+  }
+}"
+`;
+
+exports[`Gate V6: deterministic SceneSpec snapshots > tool-loop-deadlock > step 11 (tl-11) renders deterministically > scene-tool-loop-deadlock-10 1`] = `
+"{
+  "viewBox": [
+    960,
+    460
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "kind": "router",
+      "label": "Agent Loop",
+      "x": 40,
+      "y": 180,
+      "width": 170,
+      "height": 72,
+      "sublabel": "plan · act · observe",
+      "state": "active"
+    },
+    {
+      "id": "schema",
+      "kind": "tool",
+      "label": "Schema Guard",
+      "x": 280,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "validate client-side",
+      "state": "hit"
+    },
+    {
+      "id": "payments",
+      "kind": "tool",
+      "label": "Payments API",
+      "x": 530,
+      "y": 80,
+      "width": 190,
+      "height": 64,
+      "sublabel": "flaky upstream",
+      "state": "hit"
+    },
+    {
+      "id": "ledger",
+      "kind": "cache",
+      "label": "Idempotency Ledger",
+      "x": 530,
+      "y": 190,
+      "width": 190,
+      "height": 64,
+      "sublabel": "keys → receipts",
+      "state": "hit"
+    },
+    {
+      "id": "breaker",
+      "kind": "checkpoint",
+      "label": "Circuit Breaker",
+      "x": 280,
+      "y": 280,
+      "width": 190,
+      "height": 64,
+      "sublabel": "closed ✓",
+      "state": "hit"
+    },
+    {
+      "id": "fallback",
+      "kind": "tool",
+      "label": "Human Queue",
+      "x": 530,
+      "y": 320,
+      "width": 190,
+      "height": 64,
+      "sublabel": "trace attached"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-agent-schema",
+      "from": "agent",
+      "to": "schema",
+      "kind": "tool-call",
+      "label": "args",
+      "state": "active"
+    },
+    {
+      "id": "e-schema-pay",
+      "from": "schema",
+      "to": "payments",
+      "kind": "tool-call",
+      "label": "exec",
+      "state": "active"
+    },
+    {
+      "id": "e-pay-ledger",
+      "from": "payments",
+      "to": "ledger",
+      "kind": "tool-call",
+      "label": "idem key"
+    },
+    {
+      "id": "e-schema-break",
+      "from": "schema",
+      "to": "breaker",
+      "kind": "checkpoint",
+      "label": "failures"
+    },
+    {
+      "id": "e-break-fallback",
+      "from": "breaker",
+      "to": "fallback",
+      "kind": "fallback",
+      "label": "escalate"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "t-ok",
+      "label": "closed ✓",
+      "x": 350,
+      "y": 310,
+      "kind": "read",
+      "state": "done"
+    }
+  ],
+  "callout": {
+    "x": 40,
+    "y": 356,
+    "text": "□ Schema-validate before network\\n□ Typed errors {code, retryable}\\n□ Idempotency keys on every write\\n□ Retries: backoff + cap + deadline\\n□ Breaker: 3 fails → open → probe\\n□ Escalation path with trace",
+    "tone": "ok"
+  }
+}"
+`;
