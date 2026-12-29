@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { playbooks, type Playbook } from '../data/industries';
+import { UseCaseCards } from '../components/features/UseCaseCards';
+import { useCases } from '../data/usecases';
 import { cheatKeys, deepKeys, depth } from '../data/depth';
 import { downloadPdf } from '../lib/pdf';
 
@@ -22,7 +24,7 @@ function Ask({ q, options, answer, why }: { q: string; options: string[]; answer
   );
 }
 
-const tabs = ['Learn', 'Cheatsheet', 'Practice', 'Deep dive'];
+const tabs = ['Learn', 'Use cases', 'Cheatsheet', 'Practice', 'Deep dive'];
 const hues = [170, 140, 260, 25, 210, 40, 230, 320];
 
 function Cards({ items }: { items: [string, string][] }) {
@@ -60,6 +62,10 @@ function View({ p, hue }: { p: Playbook; hue: number }) {
         <ol className="space-y-3 border-l-2 border-line pl-5">
           {roadmap.map(([k, v], i) => <li key={k}><strong>{i + 1}. {k}</strong><p className="text-muted">{v}</p></li>)}
         </ol>
+      </div>
+      <div hidden={tab !== 'Use cases'} className="space-y-4">
+        <UseCaseCards items={useCases.filter((u) => u.area === p.id)} />
+        <Link to="/use-cases" className={`${btn} inline-block`}>Browse all use cases</Link>
       </div>
       <div hidden={tab !== 'Cheatsheet'} className="space-y-4">
         <div className={card}>
