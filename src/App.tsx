@@ -11,6 +11,7 @@ const TrackPage = lazy(() => import('./pages/TrackPage'));
 const CoursePage = lazy(() => import('./pages/CoursePage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage'));
+const PlaybooksPage = lazy(() => import('./pages/PlaybooksPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback(): React.JSX.Element {
@@ -60,6 +61,8 @@ export default function App(): React.JSX.Element {
                   </RouteErrorBoundary>
                 }
               />
+              <Route path="/playbooks" element={<RouteErrorBoundary><PlaybooksPage /></RouteErrorBoundary>} />
+              <Route path="/playbooks/:id" element={<RouteErrorBoundary><PlaybooksPage /></RouteErrorBoundary>} />
               <Route
                 path="/sources"
                 element={
