@@ -4,19 +4,20 @@ import { playbooks, type Playbook } from '../data/industries';
 import { UseCaseCards } from '../components/features/UseCaseCards';
 import { useCases } from '../data/usecases';
 import { cheatKeys, deepKeys, depth } from '../data/depth';
+import { practice } from '../data/practice';
 import { downloadPdf } from '../lib/pdf';
 
 const btn = 'rounded-lg border border-line bg-surface px-3 py-1.5 text-left hover:border-[var(--c-active)] aria-pressed:border-[var(--c-active)] aria-pressed:font-semibold';
 const card = 'rounded-2xl border border-line bg-surface p-5 shadow-sm';
 
-function Ask({ q, options, answer, why }: { q: string; options: string[]; answer: string; why: string }) {
+function Ask({ q, options, answer, why, onPick }: { q: string; options: string[]; answer: string; why: string; onPick: (correct: boolean) => void }) {
   const [pick, setPick] = useState('');
   return (
     <div className="space-y-2">
       <p>{q}</p>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <button key={o} type="button" className={btn} aria-pressed={pick === o} onClick={() => setPick(o)}>{o}</button>
+          <button key={o} type="button" className={btn} aria-pressed={pick === o} onClick={() => { setPick(o); onPick(o === answer); }}>{o}</button>
         ))}
       </div>
       <p role="status">{pick && `${pick === answer ? 'Correct.' : `Not quite: ${answer}.`} ${why}`}</p>
@@ -41,6 +42,11 @@ function View({ p, hue }: { p: Playbook; hue: number }) {
   const [tab, setTab] = useState('Learn');
   const [copied, setCopied] = useState(false);
   const extra = depth[p.id] ?? [];
+  const more = practice[p.id];
+  const quiz = [...p.quiz, ...(more?.quiz ?? [])];
+  const [marks, setMarks] = useState<Record<string, boolean>>({});
+  const mark = (q: string) => (ok: boolean) => setMarks((m) => (q in m ? m : { ...m, [q]: ok }));
+  const total = p.game.length + quiz.length;
   const basics: [string, string][] = [['What', p.what], ['Why', p.why], ['How', p.how], ['When', p.when]];
   const prompt = extra[0] ?? '';
   const sheet: [string, string][] = [['Quick win', p.quick], ['Strategic bet', p.bet], ['Guardrails', p.guard], ['Common pitfall', p.pitfall], ['Measure', p.metric], ...cheatKeys.slice(1).map((k, i): [string, string] => [k, extra[i + 1] ?? ''])];
@@ -79,11 +85,14 @@ function View({ p, hue }: { p: Playbook; hue: number }) {
         <Cards items={sheet} />
       </div>
       <div hidden={tab !== 'Practice'} className="space-y-4">
-        <section className={card}><h2 className="text-xl font-semibold">Lab</h2><p className="mt-2">{p.lab}</p><p className="text-muted">Use invented or public data only.</p></section>
+        <p role="status" className="font-semibold">First-try score: {Object.values(marks).filter(Boolean).length} of {total} ({Object.keys(marks).length} answered)</p>
+        <section className={card}><h2 className="text-xl font-semibold">Lab</h2><p className="mt-2">{p.lab}</p><p className="text-muted">Use invented or public data only.</p>
+          {more && <><h3 className="mt-3 font-semibold">Sample input</h3><p className="rounded-lg border border-line p-3 font-mono text-sm">{more.sample}</p>
+            <details className="mt-3"><summary className="cursor-pointer">Check your result</summary><p className="mt-2">{more.good}</p></details></>}</section>
         <section className={`${card} space-y-4`}><h2 className="text-xl font-semibold">Game: pick the right tool</h2>
-          {p.game.map(([q, a]) => <Ask key={q} q={q} options={['Rules', 'ML', 'LLM']} answer={a} why={{ Rules: 'The logic is exact.', ML: 'It learns patterns from examples.', LLM: 'It involves open-ended language.' }[a]} />)}</section>
+          {p.game.map(([q, a]) => <Ask key={q} q={q} options={['Rules', 'ML', 'LLM']} answer={a} onPick={mark(q)} why={{ Rules: 'The logic is exact.', ML: 'It learns patterns from examples.', LLM: 'It involves open-ended language.' }[a]} />)}</section>
         <section className={`${card} space-y-4`}><h2 className="text-xl font-semibold">Quiz</h2>
-          {p.quiz.map(([q, right, wrong, why], i) => <Ask key={q} q={q} options={i % 2 ? [wrong, right] : [right, wrong]} answer={right} why={why} />)}</section>
+          {quiz.map(([q, right, wrong, why], i) => <Ask key={q} q={q} options={i % 2 ? [wrong, right] : [right, wrong]} answer={right} why={why} onPick={mark(q)} />)}</section>
       </div>
       <div hidden={tab !== 'Deep dive'} className="space-y-3">
         {deep.map(([k, v], i) => <details key={k} open={i === 0} className={card}><summary className="cursor-pointer text-lg font-semibold">{k}</summary><p className="mt-3 max-w-prose leading-relaxed">{v}</p></details>)}

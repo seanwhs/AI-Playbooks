@@ -1,0 +1,28 @@
+// All sample data is invented. Per playbook: lab input, what a good result shows, two extra quiz items.
+type Q = [q: string, right: string, wrong: string, why: string];
+export const practice: Record<string, { sample: string; good: string; quiz: Q[] }> = {
+healthcare: { sample: 'Dr: How is the cough? Pt: Worse at night, five days. No fever. Dr: Any allergies? Pt: Penicillin. Dr: We will check again in a week.', good: 'Night cough for five days, no fever, penicillin allergy, review in one week. Examination marked NOT DISCUSSED. No diagnosis added.',
+ quiz: [['A note omits an allergy. This is?', 'A safety failure', 'A style issue', 'Missing facts can cause harm.'], ['Test notes on?', 'Varied accents and specialties', 'One clear recording', 'Easy samples hide failures.']] },
+finance: { sample: 'T1 10:00 SGD 40 grocery local. T2 10:05 SGD 38 grocery local. T3 10:20 SGD 2000 electronics abroad. T4 10:22 SGD 2000 electronics abroad. T5 12:00 SGD 12 cafe local.', good: 'Points to T3 and T4: large, repeated, two minutes apart and abroad. Says more information is needed and does not call it fraud.',
+ quiz: [['Training uses data known only later. This is?', 'Leakage', 'Drift', 'It inflates offline results.'], ['Too many alerts for the team means?', 'Revisit the threshold', 'Ignore the oldest', 'Capacity is part of the design.']] },
+legal: { sample: '8.1 Either party may end this agreement with 30 days written notice. 8.2 Confidentiality survives for 3 years after termination.', good: 'Quotes 8.1 for termination and keeps the survival period in 8.2 separate. With 8.1 deleted, answers NONE.',
+ quiz: [['A defined term changes a clause. Review?', 'Both together', 'The clause only', 'Definitions change meaning.'], ['Uploading a client contract needs?', 'Approved tool and permission', 'A short prompt', 'Confidentiality duties still apply.']] },
+retail: { sample: 'Weekly units sold, oldest first: 40, 52, 48, 60.', good: 'The four-week average forecast is 50. Record the error when the real figure arrives.',
+ quiz: [['A new product has no history. Use?', 'Similar items as a fallback', 'Zero demand', 'Cold starts need another signal.'], ['Automated prices need?', 'Hard limits', 'No review', 'Limits contain mistakes.']] },
+manufacturing: { sample: 'Hourly vibration: 2.1, 2.2, 2.1, 3.0, 2.2, 2.6, 3.1, 3.8. A fault followed the last reading.', good: 'A threshold of 2.8 flags 3.0 as an early false alarm, then 3.1 and 3.8 before the fault.',
+ quiz: [['Alerts with no agreed action are?', 'Noise', 'Useful', 'Someone must know what to do.'], ['A new machine model needs?', 'Fresh validation', 'No change', 'Behavior may differ.']] },
+realestate: { sample: 'Lease: rent SGD 5000 monthly, term 3 years (p2). Amendment 1: rent SGD 5500 from year 2 (p9).', good: 'Shows 5000 for year 1 and 5500 from year 2, citing pages. Break option is NOT FOUND.',
+ quiz: [['A field is absent. Output?', 'NOT FOUND', 'A typical value', 'Guesses look like facts.'], ['Few comparable sales means?', 'Wider uncertainty', 'Same confidence', 'Less data supports the estimate.']] },
+software: { sample: 'def is_leap(year): return year % 4 == 0', good: 'Tests include 1900, which should be false and fails, and 2000, which should be true and passes.',
+ quiz: [['Who owns AI-written code after merge?', 'The team', 'The model', 'The team ships and maintains it.'], ['An agent needs database access. Give?', 'Least privilege', 'Admin rights', 'It limits the damage of errors.']] },
+media: { sample: 'Approved facts: steel bottle; 750 ml; dishwasher safe; two colours; one-year warranty.', good: 'No claim about keeping drinks cold, being eco-friendly or being unbreakable.',
+ quiz: [['Using a real voice needs?', 'Consent', 'A good prompt', 'Likeness rights matter.'], ['Test ad lift with?', 'A control group', 'Internal votes', 'Comparison isolates the effect.']] },
+support: { sample: 'Article: Unopened items can be returned within 14 days with a receipt. Ask: 1) After 10 days? 2) Without receipt? 3) Are opened items exchangeable?', good: 'Yes if unopened with receipt; a receipt is required; opened items are not covered, so hand off.',
+ quiz: [['Before account details, the bot must?', 'Verify identity', 'Greet warmly', 'It protects customer data.'], ['A customer asks for a person. Do?', 'Hand off', 'Retry the bot', 'Trapping people harms trust.']] },
+hr: { sample: 'Duties: answer payroll questions, update records, run monthly checks, file documents, explain leave rules.', good: 'A plain post tied to these duties, with no invented degree, age or years-of-experience requirement.',
+ quiz: [['A policy differs by country. The bot needs?', 'The right regional version', 'Any version', 'The wrong version misleads.'], ['Feedback summaries should?', 'Protect small groups', 'Name each author', 'Small groups are easy to identify.']] },
+sales: { sample: 'Notes: Priya wants pricing. I will send it Friday. Budget talk next month. Sam to check security, no date.', good: 'Send pricing: me, Friday. Budget talk: owner UNKNOWN, next month. Security check: Sam, date UNKNOWN.',
+ quiz: [['A discount was only discussed. CRM shows?', 'Not agreed', 'Approved', 'Discussion is not agreement.'], ['Outreach claims must be?', 'True and supportable', 'Exciting', 'False claims create liability.']] },
+procurement: { sample: 'Quote A: SGD 900, 10 days, delivery included. Quote B: SGD 850, delivery SGD 80, lead time not stated.', good: 'B totals SGD 930, so A is SGD 30 cheaper. B lead time and both exclusions are marked missing.',
+ quiz: [['A duplicate invoice should?', 'Be held for review', 'Be paid again', 'Matching catches duplicates.'], ['Who sets approval limits?', 'Company policy', 'The supplier', 'Controls belong to the buyer.']] },
+};

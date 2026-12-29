@@ -77,6 +77,9 @@ export function AppShell({ children }: { children: ReactNode }): React.JSX.Eleme
             <Link to="/sources" className="rounded-md px-2.5 py-1.5 text-muted hover:text-ink">
               Sources
             </Link>
+            <Link to="/about" className="rounded-md px-2.5 py-1.5 text-muted hover:text-ink">
+              About
+            </Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <button
