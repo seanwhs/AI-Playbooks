@@ -7,6 +7,8 @@ import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { allLessonMetas } from '../../data/tracks';
 import { SOURCE_REGISTRY } from '../../data/sources';
+import { GLOSSARY } from '../../data/glossary';
+import { TRIAGE } from '../../data/triage';
 import { cn } from '../../lib/utils';
 
 export interface SearchPaletteProps {
@@ -15,7 +17,7 @@ export interface SearchPaletteProps {
 }
 
 interface Result {
-  kind: 'lesson' | 'source';
+  kind: 'lesson' | 'source' | 'term' | 'pattern';
   id: string;
   title: string;
   detail: string;
@@ -38,7 +40,21 @@ function search(query: string): Result[] {
     detail: `${s.authorOrOrg}`,
     to: '/sources',
   }));
-  const all = [...lessons, ...sources];
+  const terms: Result[] = GLOSSARY.map((t) => ({
+    kind: 'term',
+    id: t.id,
+    title: t.term,
+    detail: `${t.category} · ${t.runtime}`,
+    to: `/glossary?q=${encodeURIComponent(t.term)}`,
+  }));
+  const patterns: Result[] = TRIAGE.map((p) => ({
+    kind: 'pattern',
+    id: p.id,
+    title: p.symptom,
+    detail: `triage · ${p.layer}`,
+    to: `/triage?s=${encodeURIComponent(p.id)}`,
+  }));
+  const all = [...lessons, ...terms, ...patterns, ...sources];
   if (q === '') return lessons.slice(0, 8);
   return all
     .filter((r) => r.title.toLowerCase().includes(q) || r.id.toLowerCase().includes(q) || r.detail.toLowerCase().includes(q))
@@ -93,7 +109,7 @@ export function SearchPalette({ open, onClose }: SearchPaletteProps): React.JSX.
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search lessons and sources"
+        aria-label="Search lessons, terms, patterns and sources"
         className="w-full max-w-xl overflow-hidden rounded-xl border border-line bg-surface shadow-xl"
         onMouseDown={(e) => e.stopPropagation()}
       >
@@ -105,7 +121,7 @@ export function SearchPalette({ open, onClose }: SearchPaletteProps): React.JSX.
             role="combobox"
             aria-expanded="true"
             aria-controls="search-palette-list"
-            aria-label="Search lessons and sources"
+            aria-label="Search lessons, terms, patterns and sources"
             value={rawQuery}
             onChange={(e) => {
               const v = e.target.value;
@@ -115,7 +131,7 @@ export function SearchPalette({ open, onClose }: SearchPaletteProps): React.JSX.
               });
             }}
             onKeyDown={onKeyDown}
-            placeholder="Search lessons, tracks, sources…"
+            placeholder="Search lessons, glossary, triage, sources…"
             className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted"
           />
           {isPending && <span className="font-mono text-[10px] text-muted">…</span>}

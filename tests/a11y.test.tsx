@@ -11,6 +11,9 @@ import { describe, expect, it } from 'vitest';
 import { loadLesson } from './catalog';
 import { LessonView } from '../src/components/features/LessonView';
 import { ProgressProvider } from '../src/hooks/useProgress';
+import GlossaryPage from '../src/pages/GlossaryPage';
+import TriagePage from '../src/pages/TriagePage';
+import ModesPage from '../src/pages/ModesPage';
 
 const AXE_OPTIONS = {
   rules: {
@@ -66,6 +69,51 @@ describe('Gate V5: accessibility', () => {
       expect(container.querySelector('#checkpoint-heading')).not.toBeNull();
     });
     await expectNoSeriousViolations(container, 'LessonView recap');
+    unmount();
+  }, 30000);
+  it('content-rich safety lesson (prompt-injection-defense) is clean', async () => {
+    const lesson = await loadLesson('prompt-injection-defense');
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/lessons/prompt-injection-defense']}>
+        <ProgressProvider>
+          <LessonView lesson={lesson} />
+        </ProgressProvider>
+      </MemoryRouter>,
+    );
+    await waitFor(() => {
+      expect(container.querySelectorAll('[data-node-id]').length).toBeGreaterThan(3);
+    });
+    await expectNoSeriousViolations(container, 'LessonView prompt-injection-defense');
+    unmount();
+  }, 30000);
+
+  it('glossary page is clean', async () => {
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/glossary']}>
+        <GlossaryPage />
+      </MemoryRouter>,
+    );
+    await expectNoSeriousViolations(container, 'GlossaryPage');
+    unmount();
+  }, 30000);
+
+  it('triage page is clean', async () => {
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/triage']}>
+        <TriagePage />
+      </MemoryRouter>,
+    );
+    await expectNoSeriousViolations(container, 'TriagePage');
+    unmount();
+  }, 30000);
+
+  it('modes page is clean', async () => {
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/modes']}>
+        <ModesPage />
+      </MemoryRouter>,
+    );
+    await expectNoSeriousViolations(container, 'ModesPage');
     unmount();
   }, 30000);
 });

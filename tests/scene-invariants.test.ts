@@ -39,13 +39,8 @@ describe('Gate V3: scene invariants', () => {
   });
 });
 
-const LESSON_FILE_IDS = [
-  'context-compaction',
-  'rag-hybrid-drift',
-  'tool-loop-deadlock',
-  'model-router-cascade',
-  'semantic-cache-hit',
-  'planner-executor-loops',
-  'eval-regression-gate',
-  'grounding-citation-contracts',
-] as const;
+// v1.1: derive from the lesson directory so every authored file is scanned
+// for nondeterministic APIs — no hand-maintained list to drift.
+const LESSON_FILE_IDS = Object.keys(
+  import.meta.glob('../src/data/tracks/lessons/*.ts'),
+).map((path) => path.replace(/^.*\/(.*)\.ts$/, '$1'));

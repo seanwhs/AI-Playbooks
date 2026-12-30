@@ -20,9 +20,9 @@ const flow: [string, string][] = [
 ];
 
 const paths: [string, string, [string, string][]][] = [
-  ['New to AI', 'Learn the words, then try one safe exercise.', [['Read the basics', '/basics'], ['Try a support playbook', '/playbooks/support'], ['Browse quick wins', '/use-cases']]],
-  ['Leading a team', 'Pick a use case, size the value and plan a pilot.', [['Compare use cases', '/use-cases'], ['Check readiness', '/basics'], ['Open an industry playbook', '/playbooks/healthcare']]],
-  ['Building systems', 'Watch how agents and retrieval behave, step by step.', [['Context compaction', '/lessons/context-compaction'], ['Tool loop deadlocks', '/lessons/tool-loop-deadlock'], ['Hybrid RAG drift', '/lessons/rag-hybrid-drift']]],
+  ['New to AI', 'Learn the words, then try one safe exercise.', [['Read the basics', '/basics'], ['Learn the terms', '/glossary'], ['Try a support playbook', '/playbooks/support'], ['Browse quick wins', '/use-cases']]],
+  ['Leading a team', 'Pick a use case, size the value and plan a pilot.', [['Compare use cases', '/use-cases'], ['Compare runtime modes', '/modes'], ['Check readiness', '/basics'], ['Open an industry playbook', '/playbooks/healthcare']]],
+  ['Building systems', 'Watch how agents and retrieval behave, step by step.', [['Context compaction', '/lessons/context-compaction'], ['Failure triage runbook', '/triage'], ['Tool loop deadlocks', '/lessons/tool-loop-deadlock'], ['Hybrid RAG drift', '/lessons/rag-hybrid-drift']]],
 ];
 
 function Demo() {

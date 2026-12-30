@@ -14,6 +14,9 @@ const SourcesPage = lazy(() => import('./pages/SourcesPage'));
 const PlaybooksPage = lazy(() => import('./pages/PlaybooksPage'));
 const UseCasesPage = lazy(() => import('./pages/UseCasesPage'));
 const BasicsPage = lazy(() => import('./pages/BasicsPage'));
+const GlossaryPage = lazy(() => import('./pages/GlossaryPage'));
+const TriagePage = lazy(() => import('./pages/TriagePage'));
+const ModesPage = lazy(() => import('./pages/ModesPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -68,6 +71,9 @@ export default function App(): React.JSX.Element {
               <Route path="/playbooks/:id" element={<RouteErrorBoundary><PlaybooksPage /></RouteErrorBoundary>} />
               <Route path="/use-cases" element={<RouteErrorBoundary><UseCasesPage /></RouteErrorBoundary>} />
               <Route path="/basics" element={<RouteErrorBoundary><BasicsPage /></RouteErrorBoundary>} />
+              <Route path="/glossary" element={<RouteErrorBoundary><GlossaryPage /></RouteErrorBoundary>} />
+              <Route path="/triage" element={<RouteErrorBoundary><TriagePage /></RouteErrorBoundary>} />
+              <Route path="/modes" element={<RouteErrorBoundary><ModesPage /></RouteErrorBoundary>} />
               <Route path="/about" element={<RouteErrorBoundary><AboutPage /></RouteErrorBoundary>} />
               <Route
                 path="/sources"

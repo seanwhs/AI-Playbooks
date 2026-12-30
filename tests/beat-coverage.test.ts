@@ -3,6 +3,7 @@
 // (negative deltas only for compaction/eviction/cache-save channels, §9.4).
 
 import { describe, expect, it } from 'vitest';
+import { tracks } from '../src/data/tracks';
 import { BEAT_ORDER } from '../src/data/types';
 import type { Beat } from '../src/data/types';
 import { EXPECTED_LESSON_IDS, loadAllLessons, loadAllMetas } from './catalog';
@@ -77,13 +78,34 @@ describe('Gate V4: beat coverage & lesson structure', () => {
     }
   });
 
-  it('track 2 (agents-routing) carries ≥4 lessons; tracks 1 & 3 have stub coverage', async () => {
+  it('v1.1 catalog: four tracks, full maturity, cross-linked prereqs', async () => {
     const metas = loadAllMetas();
-    const track2 = metas.filter((m) =>
-      ['tool-loop-deadlock', 'model-router-cascade', 'semantic-cache-hit', 'planner-executor-loops'].includes(m.id),
-    );
-    expect(track2.length).toBeGreaterThanOrEqual(4);
-    expect(metas.filter((m) => ['grounding-citation-contracts'].includes(m.id) && m.stub).length).toBe(1);
-    expect(metas.filter((m) => ['eval-regression-gate'].includes(m.id) && m.stub).length).toBe(1);
+    expect(metas.length).toBeGreaterThanOrEqual(20);
+    // No stubs ship in v1.1.
+    expect(metas.every((m) => m.stub === false)).toBe(true);
+    // Every lesson has all beats plus per-beat runtime coverage guidance:
+    // at least 3 steps carry runtimeNotes and none are empty descriptions.
+    const lessons = await loadAllLessons();
+    for (const lesson of lessons) {
+      expect(lesson.steps.filter((s) => (s.runtimeNotes ?? []).length > 0).length, `${lesson.id} runtime coverage`)
+        .toBeGreaterThanOrEqual(3);
+      expect(lesson.steps.every((s) => s.description.trim().length > 30), `${lesson.id} thin narration`).toBe(true);
+    }
+    // Prereq ids resolve to catalog lessons.
+    const ids = new Set(metas.map((m) => m.id));
+    for (const lesson of lessons) {
+      for (const pre of lesson.prereqs ?? []) {
+        expect(ids.has(pre), `${lesson.id} prereq ${pre}`).toBe(true);
+      }
+    }
+    // Track 4 (safety-guardrails) exists with >=2 lessons; tracks 1-3 grew.
+    const trackOf = new Map(metas.map((m) => [m.id, undefined]));
+    void trackOf;
+    const byTrack = new Map<string, number>();
+    for (const track of tracks) byTrack.set(track.id, track.courses.reduce((n, c) => n + c.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0));
+    expect(byTrack.get('context-retrieval') ?? 0).toBeGreaterThanOrEqual(5);
+    expect(byTrack.get('agents-routing') ?? 0).toBeGreaterThanOrEqual(7);
+    expect(byTrack.get('evals-reliability') ?? 0).toBeGreaterThanOrEqual(4);
+    expect(byTrack.get('safety-guardrails') ?? 0).toBeGreaterThanOrEqual(2);
   });
 });

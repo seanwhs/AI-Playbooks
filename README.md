@@ -26,7 +26,7 @@ npm run verify     # typecheck → lint → tests → build → bundle-size (all
 | `npm run build` | Production build to `dist/` |
 | `npm run typecheck` | Gate V1 — `tsc --noEmit` (strict + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes`) |
 | `npm run lint` | Gate V2 — `eslint . --max-warnings 0` |
-| `npm run test` | Gates V3–V7, V10 — Vitest (invariants, beats, sources, snapshots, axe, reduced-motion) |
+| `npm run test` | Gates V3–V7, V10–V11 — Vitest (invariants, beats, sources, snapshots, axe, reduced-motion, curriculum) |
 | `npm run test:update` | Re-record Gate V6 snapshots after an *intentional* scene change |
 | `npm run size` | Gate V8 — bundle budgets via `scripts/check-bundle-size.mjs` |
 | `npm run verify` | All gates in CI order |
@@ -45,19 +45,30 @@ npm run verify     # typecheck → lint → tests → build → bundle-size (all
 | V8 | Bundle budgets | `npm run size` |
 | V9 | Build | `npm run build` |
 | V10 | Reduced-motion collapse | `npx vitest run tests/reduced-motion.test.tsx` |
+| V11 | Curriculum completeness & content hygiene | `npx vitest run tests/curriculum.test.ts` |
 
-CI (`.github/workflows/deploy.yml`) runs V1→V10 on `main` and deploys `dist/` to GitHub Pages
+CI (`.github/workflows/deploy.yml`) runs V1→V11 on `main` and deploys `dist/` to GitHub Pages
 only when every gate passes.
 
 ## Content Model & Catalog
 
-- **3 exemplar lessons** (full maturity, ≥10 steps each): `context-compaction`,
-  `rag-hybrid-drift`, `tool-loop-deadlock`.
-- **5 stub lessons** (valid 5-beat arcs, explicitly marked `stub`): `model-router-cascade`,
-  `semantic-cache-hit`, `planner-executor-loops`, `eval-regression-gate`,
-  `grounding-citation-contracts`.
-- **3 tracks**: Context, Prompting & Knowledge Systems · Tool Use, Routing & Agent Playbooks ·
-  Evals, Reliability & Observability.
+- **20 full lessons** (every arc ≥10 steps; no stubs shipped since v1.1):
+  - Context & knowledge: `context-compaction`, `prompt-cache-economy`, `rag-hybrid-drift`,
+    `chunking-strategy-drift`, `grounding-citation-contracts`, `guardrail-layered-defense`
+  - Agents & routing: `structured-tool-contracts`, `tool-loop-deadlock`,
+    `breaker-half-open-recovery`, `planner-executor-loops`, `graceful-degradation`,
+    `model-router-cascade`, `semantic-cache-hit`
+  - Evals & observability: `eval-regression-gate`, `judge-bias-calibration`,
+    `agentic-eval-outcome-trajectory`, `failure-triage-observability`
+  - Safety & oversight (new in v1.1): `prompt-injection-defense`, `sandbox-least-privilege`,
+    `human-in-loop-break-glass`
+- **4 tracks**: Context, Prompting & Knowledge Systems · Tool Use, Routing & Agent Playbooks ·
+  Evals, Reliability & Observability · Safety, Sandboxes & Human Oversight.
+- **Reference pages** (new in v1.1): `/glossary` (42 cross-linked engineering terms),
+  `/triage` (20 incident patterns with first-5-minutes checklist), `/modes`
+  (hosted / open-weights / agent-runtime decision guide + 10 workflow patterns).
+- **16 industry playbooks** on `/playbooks` (added: government, energy, hospitality, logistics),
+  76 use cases on `/use-cases`.
 
 Catalog metadata hydrates lazily: routes are code-split with `React.lazy`, and each lesson's
 data (scenes, snippets, sources, quiz) lives in its own chunk loaded via `lessonLoaders`
@@ -127,6 +138,17 @@ the runtime bundle. Recorded here as the sole non-MIT/Apache/BSD package.
 7. **Register the lesson** in `lessonLoaders` + catalog metadata tables in
    `src/data/tracks/index.ts` (titles/minutes/difficulty are cross-checked by Gate V4).
 8. **Freeze snapshots**: `npm run test:update` and commit `tests/__snapshots__/` in the same PR.
+
+## v1.1 Enrichment (Dec 2026)
+
+- All five stub arcs were completed to full lessons (11-12 steps, 3-4 snippets, per-beat runtime
+  notes with scoped citations) and twelve new lessons were authored, including the new
+  **Safety, Sandboxes & Human Oversight** track mapped to OWASP LLM Top 10 / Agentic AI,
+  MITRE ATLAS, NIST AI RMF, Greshake et al. (indirect prompt injection), AgentDojo and tau-bench.
+- Source registry grew 20 → 41 entries; Gate V11 now fails on dead registry entries,
+  stub shipments, broken prereqs, non-ASCII business data, and cross-reference drift.
+- Business layer: +4 industries × (playbook, use cases, depth rows, practice sets) = 16 total;
+  new reference pages (glossary, triage, modes) are data-driven and indexed in Cmd/Ctrl+K search.
 
 ## Content Enrichment Log
 
@@ -240,7 +262,7 @@ Recorded here with justification, per the spec's closing instruction:
 │   ├── pages/                 # Home, Track, Course, Lesson, Sources, NotFound
 │   ├── App.tsx
 │   └── main.tsx
-└── tests/                     # Gates V3–V7, V10 + snapshot files
+└── tests/                     # Gates V3–V7, V10–V11 + snapshot files
 ```
 
 ## License

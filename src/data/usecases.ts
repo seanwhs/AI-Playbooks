@@ -77,7 +77,7 @@ Carrier quote comparison|Text|Q|H|Align rates and exclusions|Award turnaround
 Late-lane prediction|Predictive|S|L|Score lanes from tracking data|On-time misses
 Detention hour mining|Text|S|H|Extract waits from email threads|Billed detention recovered`,
 };
-export const areas: Record<string, string> = { healthcare: 'Healthcare', finance: 'Finance', legal: 'Legal', retail: 'Retail', manufacturing: 'Manufacturing', realestate: 'Real estate', software: 'Software', media: 'Media', support: 'Customer support', hr: 'HR', sales: 'Sales', procurement: 'Procurement' };
+export const areas: Record<string, string> = { healthcare: 'Healthcare', finance: 'Finance', legal: 'Legal', retail: 'Retail', manufacturing: 'Manufacturing', realestate: 'Real estate', software: 'Software', media: 'Media', support: 'Customer support', hr: 'HR', sales: 'Sales', procurement: 'Procurement', government: 'Government', energy: 'Energy & utilities', hospitality: 'Hospitality', logistics: 'Logistics' };
 export const useCases = Object.entries(raw).flatMap(([area, block]) =>
   block.split('\n').map((line) => {
     const [name = '', type = '', effort = '', sens = '', how = '', measure = ''] = line.split('|');
