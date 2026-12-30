@@ -5,7 +5,11 @@
 
 export type Beat = 'problem' | 'technique' | 'insight' | 'case' | 'recap';
 export type RuntimeId = 'hosted-api' | 'open-weights' | 'agent-runtime';
-export type TrackId = 'context-retrieval' | 'agents-routing' | 'evals-reliability';
+export type TrackId =
+  | 'context-retrieval'
+  | 'agents-routing'
+  | 'evals-reliability'
+  | 'safety-guardrails';
 
 export const BEAT_ORDER: readonly Beat[] = ['problem', 'technique', 'insight', 'case', 'recap'] as const;
 

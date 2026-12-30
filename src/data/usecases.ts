@@ -56,6 +56,26 @@ procurement: `Invoice matching|Vision|Q|H|Read invoices and match orders|Excepti
 Spend classification|Predictive|Q|H|Categorize purchase lines|Unclassified spend
 Quote comparison|Text|Q|H|Align terms side by side|Cycle time
 Supplier contract monitoring|Text|S|H|Track renewals and obligations|Missed renewals`,
+government: `Casework file summaries|Text|Q|H|Order facts, flag missing items|Rework rate
+Permit letter drafts|Text|Q|H|Draft from the decision record|Officer edit time
+Records classification|Text|Q|L|Sort by retention schedule|Mislabeled records
+Flood map reading|Vision|S|L|Extract values from scans|Fields verified
+Complaint theme mining|Text|Q|H|Group by service area|Themes missed`,
+energy: `Outage status drafting|Text|Q|L|Compile from field reports|Time to first update
+Work order routing|Predictive|Q|L|Sort by urgency and skill|Wrong-crew starts
+Drone line inspection|Vision|S|L|Flag risky spans first|Missed defects
+Load forecast support|Predictive|Q|H|Predict demand by feeder|Forecast error
+Field procedure search|Text|Q|H|Answer with section citations|Time to find a step`,
+hospitality: `Reservation email triage|Text|Q|H|Sort and draft replies|Repeat contacts
+Review theme mining|Text|Q|L|Group complaints by topic|Themes missed
+Itinerary drafts|Text|Q|L|Build from confirmed bookings|Edit time
+Voice concierge notes|Audio|S|H|Transcribe with consent, summarize|Consent capture rate
+Demand-based room pricing|Predictive|S|L|Set rates within floors and caps|Revenue per occupied room`,
+logistics: `Delivery note capture|Vision|Q|H|Read proof-of-delivery scans|Line accuracy
+Exception email digest|Text|Q|H|Summarize delays and claims|Cycle time
+Carrier quote comparison|Text|Q|H|Align rates and exclusions|Award turnaround
+Late-lane prediction|Predictive|S|L|Score lanes from tracking data|On-time misses
+Detention hour mining|Text|S|H|Extract waits from email threads|Billed detention recovered`,
 };
 export const areas: Record<string, string> = { healthcare: 'Healthcare', finance: 'Finance', legal: 'Legal', retail: 'Retail', manufacturing: 'Manufacturing', realestate: 'Real estate', software: 'Software', media: 'Media', support: 'Customer support', hr: 'HR', sales: 'Sales', procurement: 'Procurement' };
 export const useCases = Object.entries(raw).flatMap(([area, block]) =>
